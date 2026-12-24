@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vohidbekmamadaliyev-ui.github.io/almazni-beton-teshish/sitemap.xml
