@@ -5,6 +5,7 @@ Rasmiy landing page (statik HTML/CSS/JavaScript) — GitHub Pages uchun tayyorla
 ## Aloqa
 - **Usta:** Vohidbek
 - **Hudud:** Samarqand shahri va viloyati bo‘ylab
+- **Narx:** 100 000 – 300 000 so‘m (kelishilgan holatda)
 - **Telefon:** +998 99 771 91 39
 - **Telegram:** [@Vohidbekmamadaliyev](https://t.me/Vohidbekmamadaliyev)
 - **Instagram:** [@vohidbek.mamadaliyev](https://www.instagram.com/vohidbek.mamadaliyev/)
