@@ -93,6 +93,7 @@
       <nav class="nav-links" id="nav-links" aria-label="Asosiy menyu">
         <a href="#afzalliklar">Afzalliklar</a>
         <a href="#xizmatlar">Xizmatlar</a>
+        <a href="#galereya">Galereya</a>
         <a href="#jarayon">Ish jarayoni</a>
         <a href="#buyurtma">Buyurtma</a>
         <a href="#savollar">Savollar</a>
@@ -305,8 +306,44 @@
       </div>
     </section>
 
+    <!-- Gallery -->
+    <section class="section" id="galereya">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Galereya</p>
+          <h2 class="section-title">Ish jarayonidan lavhalar</h2>
+          <p class="section-desc">
+            Gorizontal va vertikal yo‘nalishda professional almazni bur stanoklari bilan aniq beton teshish.
+            Rasmni kattaroq ko‘rish uchun ustiga bosing.
+          </p>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <figure class="gallery-card">
+            <button type="button" class="gallery-trigger" data-full="assets/ish-devor.jpg" data-caption="Vohidbek — gorizontal almazni bur bilan beton devor teshish jarayoni">
+              <img src="assets/ish-devor.jpg" alt="Vohidbek gorizontal almazni bur stanogi bilan beton devorni teshmoqda — +998 99 771 91 39" width="1024" height="1024">
+            </button>
+            <figcaption class="gallery-caption">
+              <strong>Devorlarni gorizontal teshish</strong>
+              <span>Suv bilan sovutish, silliq va tekis kesim</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-trigger" data-full="assets/ish-vertikal.jpg" data-caption="Vertikal almazli burg‘ulash — pol, plita va poydevor ishlari">
+              <img src="assets/ish-vertikal.jpg" alt="Vertikal almazni bur stanogi bilan beton pol va plitani teshish jarayoni" width="768" height="1024">
+            </button>
+            <figcaption class="gallery-caption">
+              <strong>Vertikal burg‘ulash</strong>
+              <span>Pol, qavatlararo plita va poydevor uchun</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- How We Work -->
-    <section class="section" id="jarayon">
+    <section class="section section-alt" id="jarayon">
       <div class="container">
         <div class="section-head center reveal">
           <p class="section-eyebrow">Qanday ishlaymiz?</p>
@@ -335,7 +372,7 @@
     </section>
 
     <!-- Interactive Order Request Builder -->
-    <section class="section section-alt" id="buyurtma">
+    <section class="section" id="buyurtma">
       <div class="container">
         <div class="section-head reveal">
           <p class="section-eyebrow">Tezkor so‘rov</p>
@@ -429,7 +466,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="savollar">
+    <section class="section section-alt" id="savollar">
       <div class="container">
         <div class="section-head center reveal">
           <p class="section-eyebrow">Ko‘p so‘raladigan savollar</p>
@@ -516,11 +553,22 @@
       <div class="footer-links">
         <a href="#afzalliklar">Afzalliklar</a>
         <a href="#xizmatlar">Xizmatlar</a>
+        <a href="#galereya">Galereya</a>
         <a href="#buyurtma">Buyurtma</a>
         <a href="tel:+998997719139">+998 99 771 91 39</a>
       </div>
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Rasmni kattalashtirib ko‘rish" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Yopish" data-close-lightbox>×</button>
+      <img src="" alt="" id="lightbox-img">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
 
   <!-- Sticky Mobile Call Bar -->
   <div class="mobile-bar" role="navigation" aria-label="Tezkor aloqa">
