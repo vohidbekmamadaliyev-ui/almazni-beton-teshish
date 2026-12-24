@@ -6,6 +6,7 @@ Rasmiy landing page (statik HTML/CSS/JavaScript) — GitHub Pages uchun tayyorla
 - **Usta:** Vohidbek
 - **Hudud:** Samarqand shahri va viloyati bo‘ylab
 - **Telefon:** +998 99 771 91 39
+- **Telegram:** [@Vohidbekmamadaliyev](https://t.me/Vohidbekmamadaliyev)
 - **Instagram:** [@vohidbek.mamadaliyev](https://www.instagram.com/vohidbek.mamadaliyev/)
 
 ## Fayl tuzilmasi

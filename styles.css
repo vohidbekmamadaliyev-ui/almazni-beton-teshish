@@ -237,6 +237,18 @@ textarea {
   box-shadow: 0 8px 22px rgba(245, 190, 11, 0.34);
 }
 
+.btn-telegram {
+  background: #229ed9;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(34, 158, 217, 0.25);
+}
+
+.btn-telegram:hover,
+.btn-telegram:focus-visible {
+  background: #1b8cc2;
+  box-shadow: 0 8px 22px rgba(34, 158, 217, 0.34);
+}
+
 .btn-outline-light {
   background: rgba(255, 255, 255, 0.06);
   color: #fff;
@@ -1053,8 +1065,8 @@ textarea {
 .mobile-bar .btn {
   flex: 1;
   min-height: 46px;
-  padding: 0 12px;
-  font-size: 0.9rem;
+  padding: 0 8px;
+  font-size: 0.85rem;
 }
 
 /* Reveal animation */

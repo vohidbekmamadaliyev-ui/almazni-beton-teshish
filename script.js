@@ -72,9 +72,15 @@ document.addEventListener('DOMContentLoaded', () => {
     return lines.join('\n');
   };
 
+  const tgSendBtn = document.getElementById('tg-send-btn');
+
   const updatePreview = () => {
+    const msg = buildMessage();
     if (preview) {
-      preview.textContent = buildMessage();
+      preview.textContent = msg;
+    }
+    if (tgSendBtn) {
+      tgSendBtn.href = `https://t.me/Vohidbekmamadaliyev?text=${encodeURIComponent(msg)}`;
     }
   };
 
