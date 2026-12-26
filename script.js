@@ -1,4 +1,83 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const translations = {
+    uz: {
+      heroLabel: 'Samarqand bo‘ylab professional xizmat',
+      heroTitle: 'Beton teshish, devor kesish va olmosli burg‘ulash',
+      heroLead: '<strong>Samarqand shahri va viloyati bo‘ylab</strong> beton, temir-beton, monolit, poydevor va devorlarda quvur, ventilyatsiya, konditsioner hamda kabellar uchun aniq o‘lchamdagi teshiklar. Ishni <strong>Vohidbek</strong> — zamonaviy uskuna bilan tez, toza va aniq bajaradi.',
+      serviceDrilling: 'Beton teshish',
+      serviceDrillingDesc: 'Beton, temir-beton, monolit va fundamentlarda kabel, quvur, ventilyatsiya va konditsioner uchun aniq teshiklar.',
+      serviceWall: 'Devor kesish',
+      serviceWallDesc: 'G‘isht, beton va temir-beton devorlarda eshik, darcha, texnik o‘tish hamda yangi teshiklar uchun silliq kesish.',
+      serviceDiamond: 'Olmosli burg‘ulash',
+      serviceDiamondDesc: 'Olmosli koronka yordamida vertikal va gorizontal yo‘nalishda katta diametrli, ta’minot va kommunal teshiklar.',
+      cleanWork: 'Toza va changsiz ish',
+      preciseCut: 'Aniq va vibratsiyasiz kesim',
+      largeDiameter: 'Yirik diametr va aniq qo‘ymalar',
+      orderLink: 'Buyurtma berish →',
+      reviewsEyebrow: 'Mijozlar fikri',
+      reviewsTitle: 'Ish sifati mijozlarimiz tomonidan tasdiqlangan',
+      reviewOne: '“Tez kelib, konditsioner uchun teshikni toza va aniq ochib berdi. Beton yoriqmadi, xonani changsiz qoldirdi.”',
+      reviewOneName: 'Aziz, Samarqand',
+      reviewTwo: '“Obyekt uchun bir nechta teshik ochish kerak edi. Narx oldindan kelishildi, ishlar belgilangan vaqtda tugadi.”',
+      reviewTwoName: 'Sherzod, Jomboy',
+      reviewThree: '“Devor kesish ishi juda professional bajarildi. Xizmatdan to‘liq mamnunman, yaqinlarga tavsiya qilaman.”',
+      reviewThreeName: 'Dilshod, Kattaqo‘rg‘on'
+    },
+    ru: {
+      heroLabel: 'Профессиональная услуга по Самарканду',
+      heroTitle: 'Алмазное бурение бетона, резка стен',
+      heroLead: '<strong>По городу и области Самарканд</strong> выполняем точные отверстия в бетоне, железобетоне, монолитных конструкциях и фундаментах для труб, вентиляции, кондиционеров и кабелей. Работы выполняет <strong>Вохидбек</strong> современным оборудованием — быстро, чисто и точно.',
+      serviceDrilling: 'Технологические отверстия в бетоне',
+      serviceDrillingDesc: 'Точные отверстия в бетоне, железобетоне, монолитах и фундаментах для кабеля, труб, вентиляции и кондиционера.',
+      serviceWall: 'Резка стен',
+      serviceWallDesc: 'Аккуратная резка кирпичных, бетонных и железобетонных стен для дверей, окон и технических проходов.',
+      serviceDiamond: 'Алмазное бурение',
+      serviceDiamondDesc: 'Алмазные коронки для вертикального и горизонтального бурения отверстий большого диаметра.',
+      cleanWork: 'Чистая работа без пыли',
+      preciseCut: 'Точный рез без вибрации',
+      largeDiameter: 'Большие диаметры и точные проходы',
+      orderLink: 'Заказать →',
+      reviewsEyebrow: 'Отзывы клиентов',
+      reviewsTitle: 'Качество подтверждают наши клиенты',
+      reviewOne: '«Быстро приехали и аккуратно сделали отверстие для кондиционера. Без трещин и лишней пыли.»',
+      reviewOneName: 'Азиз, Самарканд',
+      reviewTwo: '«Нужно было сделать несколько отверстий на объекте. Цена была согласована заранее, все сделали в срок.»',
+      reviewTwoName: 'Шерзод, Джомбой',
+      reviewThree: '«Резка стены выполнена профессионально. Очень доволен и могу рекомендовать знакомым.»',
+      reviewThreeName: 'Дильшод, Каттакурган'
+    }
+  };
+
+  const languageToggle = document.getElementById('language-toggle');
+  let currentLanguage = localStorage.getItem('site-language') === 'ru' ? 'ru' : 'uz';
+
+  const setLanguage = (language) => {
+    currentLanguage = language;
+    document.documentElement.lang = language;
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const key = element.dataset.i18n;
+      if (!translations[language][key]) return;
+      if (element.classList.contains('hero-lead')) {
+        element.innerHTML = translations[language][key];
+      } else {
+        element.textContent = translations[language][key];
+      }
+    });
+    if (languageToggle) {
+      languageToggle.textContent = language === 'uz' ? 'РУ' : 'UZ';
+      languageToggle.setAttribute('aria-label', language === 'uz' ? 'Rus tiliga o‘tish' : 'O‘zbek tiliga o‘tish');
+    }
+    document.title = language === 'ru'
+      ? 'Алмазное бурение бетона и резка стен в Самарканде | Вохидбек'
+      : 'Samarqandda beton teshish, devor kesish va olmosli burg‘ulash | Vohidbek';
+    localStorage.setItem('site-language', language);
+  };
+
+  if (languageToggle) {
+    languageToggle.addEventListener('click', () => setLanguage(currentLanguage === 'uz' ? 'ru' : 'uz'));
+  }
+  setLanguage(currentLanguage);
+
   // Sticky header shadow on scroll
   const header = document.getElementById('site-header');
   const onScroll = () => {

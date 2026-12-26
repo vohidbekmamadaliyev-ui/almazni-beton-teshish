@@ -1,15 +1,15 @@
 /* Almazni bur bilan beton teshish xizmati — Vohidbek */
 
 :root {
-  --navy-950: #071224;
-  --navy-900: #0b1a33;
-  --navy-800: #11264a;
-  --navy-700: #1a3563;
-  --blue-600: #0f6fd6;
-  --blue-500: #1c85f5;
-  --gold-500: #f5be0b;
-  --gold-600: #dca600;
-  --gold-100: #fff6d1;
+  --navy-950: #07170f;
+  --navy-900: #0b2416;
+  --navy-800: #123822;
+  --navy-700: #1b5032;
+  --blue-600: #16814a;
+  --blue-500: #20a65a;
+  --gold-500: #f4c430;
+  --gold-600: #ddb10e;
+  --gold-100: #fff8d8;
 
   --surface: #ffffff;
   --surface-alt: #f4f6f9;
@@ -182,6 +182,37 @@ textarea {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.header-telegram {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #229ed9;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.header-telegram:hover {
+  transform: translateY(-2px);
+  background: #1b8cc2;
+}
+
+.language-toggle {
+  height: 40px;
+  min-width: 44px;
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.language-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .menu-toggle {
@@ -501,7 +532,7 @@ textarea {
 /* Services Grid */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
 }
 
@@ -1081,6 +1112,41 @@ textarea {
   transform: translateY(0);
 }
 
+.testimonials {
+  background: var(--navy-900);
+  color: #fff;
+}
+
+.testimonials .section-title,
+.testimonials .section-eyebrow {
+  color: #fff;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.testimonial-card {
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.14);
+}
+
+.testimonial-card p {
+  min-height: 104px;
+  color: #d7e5dc;
+}
+
+.testimonial-stars {
+  color: var(--gold-500);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1095,6 +1161,11 @@ textarea {
 /* Responsive */
 @media (max-width: 1024px) {
   .benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services-grid,
+  .testimonials-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1144,12 +1215,31 @@ textarea {
   }
 
   .header-actions .btn {
+    display: inline-flex;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-contact {
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+  }
+
+  .header-phone-text {
+    display: none;
+  }
+
+  .header-contact {
     display: none;
   }
 
   .services-grid,
   .gallery-grid,
   .steps-grid,
+  .testimonials-grid,
   .form-grid {
     grid-template-columns: 1fr;
   }
