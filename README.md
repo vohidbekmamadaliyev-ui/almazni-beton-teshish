@@ -1,6 +1,15 @@
-# Beton teshish, devor kesish va olmosli burg‘ulash — Vohidbek
+# Qurilish va ta’mirlash xizmatlari — Vohidbek
 
-Rasmiy landing page (statik HTML/CSS/JavaScript) — GitHub Pages uchun tayyorlangan.
+Rasmiy o‘zbekcha/ruscha landing page (statik HTML/CSS/JavaScript) — GitHub Pages uchun tayyorlangan.
+
+## Xizmatlar
+- Olmosli beton teshish va devor kesish
+- Beton quyish, shuvoq va styajka
+- Blok va g‘isht terish
+- Elektrik va santexnik ishlari
+- Universal qurilish va ta’mirlash
+
+Har bir xizmat uchun alohida galereya mavjud. Faqat repozitoriydagi mavjud ish fotosuratlari ishlatiladi; yangi haqiqiy fotosuratlar taqdim etilmaguncha tegishli galereyada foto kutilayotgani ochiq ko‘rsatiladi. Soxta mijozlar fikrlari va stock rasmlar qo‘shilmaydi.
 
 ## Aloqa
 - **Usta:** Vohidbek
@@ -13,7 +22,7 @@ Rasmiy landing page (statik HTML/CSS/JavaScript) — GitHub Pages uchun tayyorla
 ## Fayl tuzilmasi
 - `index.html` — asosiy sahifa (SEO meta teglar, Open Graph va Schema.org bilan)
 - `styles.css` — mobil va kompyuter ekranlariga mos dizayn
-- `script.js` — menyu, so‘rov matnini tayyorlash va nusxalash funksiyasi
+- `script.js` — ikki tilli matnlar, xizmat kartalari va alohida galereyalar, buyurtma xabari va lightbox
 - `assets/` — poster va xizmat rasmlari
 - `robots.txt` va `sitemap.xml` — Google qidiruv tizimi uchun
 
