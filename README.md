@@ -1,4 +1,4 @@
-# Almazni bur bilan beton teshish xizmati — Vohidbek
+# Beton teshish, devor kesish va olmosli burg‘ulash — Vohidbek
 
 Rasmiy landing page (statik HTML/CSS/JavaScript) — GitHub Pages uchun tayyorlangan.
 
@@ -19,5 +19,5 @@ Rasmiy landing page (statik HTML/CSS/JavaScript) — GitHub Pages uchun tayyorla
 
 ## Google’ga qo‘shish
 1. [Google Search Console](https://search.google.com/search-console) saytiga kiring.
-2. Sayt manzilini (`https://vohidbekmamadaliyev-ui.github.io/almazni-beton-teshish/`) qo‘shing va tasdiqlang.
+2. Sayt manzilini (`https://vohidbek.uz/`) qo‘shing va tasdiqlang.
 3. **Sitemaps** bo‘limiga `sitemap.xml` ni kiriting.
