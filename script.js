@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ogTitle: 'Samarqandda qurilish va ta’mirlash xizmatlari — Vohidbek',
       ogDescription: 'Beton, suvoq, pol, g‘isht, blok, elektrik, santexnik va ta’mirlash ishlari. Samarqand bo‘ylab buyurtma: +998 99 771 91 39.',
       twitterDescription: 'Samarqand bo‘ylab qurilish, ta’mirlash, beton, elektrik va santexnik xizmatlari. Tel: +998 99 771 91 39',
+      ogImageAlt: 'Vohidbek — qurilish va ta’mirlash xizmatlari',
       ogLocale: 'uz_UZ',
       heroLabel: 'Samarqand bo‘ylab qurilish va ta’mirlash xizmatlari',
       heroTitle: 'Qurilish va ta’mirlash — puxta, aniq va ishonchli',
@@ -149,6 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ogTitle: 'Строительство и ремонт в Самарканде — Вохидбек',
       ogDescription: 'Бетонные и отделочные работы, кладка, электрика, сантехника и ремонт. Заказ по Самарканду: +998 99 771 91 39.',
       twitterDescription: 'Строительные и ремонтные услуги в Самарканде: бетон, электрика, сантехника. Тел.: +998 99 771 91 39.',
+      ogImageAlt: 'Вохидбек — строительные и ремонтные услуги в Самарканде',
       ogLocale: 'ru_RU',
       heroLabel: 'Строительство и ремонт по Самарканду',
       heroTitle: 'Строительство и ремонт — качественно и надёжно',
@@ -492,14 +494,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', translations[language].ogTitle);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', translations[language].ogDescription);
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content', translations[language].ogLocale);
+    document.querySelector('meta[property="og:locale:alternate"]')?.setAttribute('content', translations[language === 'ru' ? 'uz' : 'ru'].ogLocale);
+    document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', translations[language].ogImageAlt);
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', translations[language].ogTitle);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', translations[language].twitterDescription);
+    document.querySelector('meta[name="twitter:image:alt"]')?.setAttribute('content', translations[language].ogImageAlt);
     const localizedUrl = new URL(window.location.href);
     if (language === 'ru') localizedUrl.searchParams.set('lang', 'ru');
     else localizedUrl.searchParams.delete('lang');
     window.history.replaceState({}, '', localizedUrl);
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', localizedUrl.origin + localizedUrl.pathname + localizedUrl.search);
-    document.querySelector('meta[property="og:url"]')?.setAttribute('content', localizedUrl.origin + localizedUrl.pathname + localizedUrl.search);
+    const canonicalUrl = new URL(language === 'ru' ? '/?lang=ru' : '/', 'https://vohidbek.uz/');
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl.href);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl.href);
     localStorage.setItem('site-language', language);
   };
 
