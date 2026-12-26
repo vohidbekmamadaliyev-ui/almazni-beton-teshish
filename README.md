@@ -24,6 +24,7 @@ Har bir xizmat uchun alohida galereya mavjud. Faqat repozitoriydagi mavjud ish f
 - `styles.css` — mobil va kompyuter ekranlariga mos dizayn
 - `script.js` — ikki tilli matnlar, xizmat kartalari va alohida galereyalar, buyurtma xabari va lightbox
 - `assets/` — poster va xizmat rasmlari
+- Xizmat rasmlari `assets/` ichida mazmuniga qarab nomlangan: beton aralashmasi, beton yuzasini tekislash, suvoq va blok terish. Asl PNG rasmlar saqlanadi; saytda tez yuklanishi uchun kichraytirilgan WebP nusxalari ishlatiladi.
 - `robots.txt` va `sitemap.xml` — Google qidiruv tizimi uchun
 
 ## Google’ga qo‘shish

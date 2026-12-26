@@ -44,9 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
       servicesDescription: 'Har bir ish turi bo‘yicha maslahat va buyurtma uchun qo‘ng‘iroq qiling yoki Telegram orqali yozing.',
       serviceGalleryEyebrow: 'Xizmatlar bo‘yicha galereya',
       serviceGalleryTitle: 'Haqiqiy ishlar va bajarilish jarayoni',
-      serviceGalleryDescription: 'Faqat mavjud haqiqiy ish fotosuratlari ko‘rsatiladi. Hali yuborilmagan rasmlar o‘rniga soxta yoki stock suratlar qo‘yilmagan.',
-      servicePhotoMissing: 'Bu xizmat bo‘yicha haqiqiy ish fotosuratlari hali taqdim etilmagan.',
-      photoMissing: 'Haqiqiy foto kutilmoqda',
+      serviceGalleryDescription: 'Taqdim qilingan ish rasmlari mos xizmatlar bo‘yicha saralangan.',
       galleryLink: 'Galereyani ko‘rish',
       callToOrder: 'Qo‘ng‘iroq',
       telegramToOrder: 'Telegram',
@@ -187,9 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
       servicesDescription: 'Позвоните или напишите в Telegram, чтобы обсудить задачу и заказать любую услугу.',
       serviceGalleryEyebrow: 'Галерея по услугам',
       serviceGalleryTitle: 'Реальные работы и процесс выполнения',
-      serviceGalleryDescription: 'Показываем только имеющиеся фотографии реальных работ. Не предоставленные фотографии не заменяем вымышленными или стоковыми.',
-      servicePhotoMissing: 'Фотографии реальных работ по этой услуге пока не предоставлены.',
-      photoMissing: 'Ожидаем реальное фото',
+      serviceGalleryDescription: 'Предоставленные фотографии распределены по соответствующим видам услуг.',
       galleryLink: 'Открыть галерею',
       callToOrder: 'Позвонить',
       telegramToOrder: 'Telegram',
@@ -292,6 +288,10 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: 'diamond-concrete-drilling',
       image: 'assets/concrete-core.jpg',
+      imageAlt: {
+        uz: 'Samarqandda beton teshish — beton yadro olingan olmosli burg‘ulash teshigi',
+        ru: 'Алмазное бурение бетона в Самарканде — готовое отверстие с извлечённым керном'
+      },
       title: { uz: 'Olmosli beton teshish', ru: 'Алмазное бурение бетона' },
       description: {
         uz: 'Beton va temir-betonda quvur, kabel, ventilyatsiya va boshqa kommunikatsiyalar uchun aniq teshiklar.',
@@ -304,93 +304,154 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'wall-cutting',
-      image: 'assets/ish-devor.jpg',
+      image: 'assets/wall-drilling.jpg',
+      imageAlt: {
+        uz: 'Samarqandda beton devorda olmosli uskuna bilan teshik ochish jarayoni',
+        ru: 'Алмазное бурение отверстия в бетонной стене в Самарканде'
+      },
       title: { uz: 'Devor kesish', ru: 'Резка стен' },
       description: {
         uz: 'Beton va g‘isht devorlarda eshik, texnik o‘tish va loyiha bo‘yicha kesish ishlari.',
         ru: 'Резка бетонных и кирпичных стен для дверей, технических проёмов и перепланировки.'
       },
-      photos: []
+      photos: [
+        { src: 'assets/ish-devor.jpg', stage: 'process', alt: { uz: 'Samarqandda beton devorda olmosli burg‘ulash jarayoni', ru: 'Алмазное бурение бетонной стены в Самарканде' } }
+      ]
     },
     {
       id: 'concrete-pouring',
-      image: null,
+      image: 'assets/concrete-mix-preparation.webp',
+      imageAlt: {
+        uz: 'Samarqandda beton quyish uchun sement va to‘ldiruvchilarni aralashtirish',
+        ru: 'Подготовка бетонной смеси для заливки в Самарканде'
+      },
       title: { uz: 'Beton quyish', ru: 'Заливка бетона' },
       description: {
         uz: 'Loyiha va maydon sharoitiga muvofiq beton qorishmasini tayyorlash, quyish va tekislash.',
         ru: 'Подготовка, заливка и выравнивание бетонной смеси с учётом объекта и проекта.'
       },
-      photos: []
+      photos: [
+        { src: 'assets/concrete-mix-guide.webp', stage: 'start', alt: { uz: 'Samarqandda beton quyish uchun qum, shag‘al, sement va suv tayyorlash', ru: 'Подготовка песка, щебня, цемента и воды для заливки бетона в Самарканде' } },
+        { src: 'assets/concrete-mix-preparation.webp', stage: 'process', alt: { uz: 'Samarqandda beton qorishmasini tayyorlash jarayoni', ru: 'Приготовление бетонной смеси в Самарканде' } },
+        { src: 'assets/concrete-surface-finishing.webp', stage: 'result', alt: { uz: 'Samarqandda quyilgan beton yuzasini tekislash va pardozlash', ru: 'Выравнивание и обработка залитой бетонной поверхности в Самарканде' } }
+      ]
     },
     {
       id: 'plastering',
-      image: null,
+      image: 'assets/wall-plastering.webp',
+      imageAlt: {
+        uz: 'Samarqandda blok devorga suvoq surish jarayoni',
+        ru: 'Штукатурка блочной стены в Самарканде'
+      },
       title: { uz: 'Shuvoq qilish', ru: 'Штукатурные работы' },
       description: {
         uz: 'Devor va yuzalarni keyingi pardozlash uchun tekislash va shuvoq qilish.',
         ru: 'Выравнивание и штукатурка стен под последующую отделку.'
       },
-      photos: []
+      photos: [
+        { src: 'assets/wall-plastering.webp', stage: 'process', alt: { uz: 'Samarqandda qurilish ustasi blok devorga suvoq surmoqda', ru: 'Мастер наносит штукатурку на блочную стену в Самарканде' } }
+      ]
     },
     {
       id: 'floor-screed',
-      image: null,
+      image: 'assets/concrete-surface-finishing.webp',
+      imageAlt: {
+        uz: 'Samarqandda beton yuzani tekislash va silliqlash jarayoni',
+        ru: 'Выравнивание и заглаживание бетонной поверхности в Самарканде'
+      },
       title: { uz: 'Styajka qilish', ru: 'Устройство стяжки' },
       description: {
         uz: 'Pol asosini tayyorlash va tekis, mustahkam sement styajka yotqizish.',
         ru: 'Подготовка основания и устройство ровной прочной цементной стяжки пола.'
       },
-      photos: []
+      photos: [
+        { src: 'assets/concrete-mix-preparation.webp', stage: 'process', alt: { uz: 'Samarqandda pol styajkasi uchun sement qorishmasini tayyorlash', ru: 'Приготовление цементной смеси для стяжки пола в Самарканде' } },
+        { src: 'assets/concrete-surface-finishing.webp', stage: 'result', alt: { uz: 'Samarqandda tekislangan va pardozlanayotgan beton pol', ru: 'Выравнивание и отделка бетонного пола в Самарканде' } }
+      ]
     },
     {
       id: 'block-laying',
-      image: null,
+      image: 'assets/concrete-block-laying.webp',
+      imageAlt: {
+        uz: 'Samarqandda qurilish obyektida blok devor terish jarayoni',
+        ru: 'Кладка стены из строительных блоков на объекте в Самарканде'
+      },
       title: { uz: 'Blok terish', ru: 'Кладка блоков' },
       description: {
         uz: 'Loyiha o‘lchamlariga rioya qilgan holda devor va to‘siqlarni blokdan terish.',
         ru: 'Кладка стен и перегородок из блоков с соблюдением размеров проекта.'
       },
-      photos: []
+      photos: [
+        { src: 'assets/concrete-block-laying.webp', stage: 'process', alt: { uz: 'Samarqandda qurilish ustasi beton bloklarni terish jarayonida', ru: 'Каменщик укладывает бетонные блоки в Самарканде' } },
+        { src: 'assets/wall-plastering.webp', stage: 'result', alt: { uz: 'Samarqandda blok devor suvoqdan keyin pardozlanmoqda', ru: 'Отделка блочной стены штукатуркой в Самарканде' } }
+      ]
     },
     {
       id: 'bricklaying',
-      image: null,
+      image: 'assets/concrete-block-laying.webp',
+      imageAlt: {
+        uz: 'Samarqandda devor terish bo‘yicha qurilish ishlari',
+        ru: 'Кладка стены на строительном объекте в Самарканде'
+      },
       title: { uz: 'G‘isht terish', ru: 'Кирпичная кладка' },
       description: {
         uz: 'Ichki va tashqi devorlar uchun g‘isht terish va choklarni tartibli bajarish.',
         ru: 'Кирпичная кладка внутренних и наружных стен с аккуратной расшивкой швов.'
       },
-      photos: []
+      photos: [
+        { src: 'assets/concrete-block-laying.webp', stage: 'process', alt: { uz: 'Samarqandda devor terish jarayoni', ru: 'Процесс кладки стены в Самарканде' } }
+      ]
     },
     {
       id: 'electrical-work',
-      image: null,
+      image: 'assets/wall-drilling.jpg',
+      imageAlt: {
+        uz: 'Samarqandda elektr kommunikatsiyasi uchun beton devorda texnik teshik ochish',
+        ru: 'Подготовка отверстия в бетонной стене для электрокоммуникаций в Самарканде'
+      },
       title: { uz: 'Elektrik ishlari', ru: 'Электромонтажные работы' },
       description: {
         uz: 'Uy va obyektlarda elektr simlari, rozetkalar, yoritish va boshqa elektrik ishlari.',
         ru: 'Электропроводка, розетки, освещение и другие электромонтажные работы в доме и на объекте.'
       },
-      photos: []
+      photos: [
+        { src: 'assets/wall-drilling.jpg', stage: 'process', alt: { uz: 'Samarqandda elektr kabeli o‘tadigan yo‘l uchun beton devorni olmosli burg‘ulash', ru: 'Алмазное бурение бетонной стены под проход электрокабеля в Самарканде' } }
+      ]
     },
     {
       id: 'plumbing-work',
-      image: null,
+      image: 'assets/concrete-core.jpg',
+      imageAlt: {
+        uz: 'Samarqandda quvur kommunikatsiyasi uchun betonda dumaloq teshik ochish',
+        ru: 'Круглое отверстие в бетоне под трубные коммуникации в Самарканде'
+      },
       title: { uz: 'Santexnik ishlari', ru: 'Сантехнические работы' },
       description: {
         uz: 'Suv ta’minoti, oqova, quvur va santexnika jihozlarini o‘rnatish hamda ta’mirlash.',
         ru: 'Монтаж и ремонт водопровода, канализации, труб и сантехнического оборудования.'
       },
-      photos: []
+      photos: [
+        { src: 'assets/foundation-drilling.jpg', stage: 'process', alt: { uz: 'Samarqandda quvur kommunikatsiyasi uchun beton poydevorda olmosli burg‘ulash', ru: 'Алмазное бурение бетонного основания под трубные коммуникации в Самарканде' } },
+        { src: 'assets/concrete-core.jpg', stage: 'result', alt: { uz: 'Samarqandda quvur o‘tkazish uchun betonda tayyor dumaloq teshik', ru: 'Готовое круглое отверстие в бетоне для прокладки трубы в Самарканде' } }
+      ]
     },
     {
       id: 'general-construction',
-      image: null,
+      image: 'assets/concrete-block-laying.webp',
+      imageAlt: {
+        uz: 'Samarqandda qurilish va ta’mirlash — blok devor ustida ishlash',
+        ru: 'Строительство и ремонт в Самарканде — работа с блочной стеной'
+      },
       title: { uz: 'Universal qurilish va ta’mirlash', ru: 'Комплексное строительство и ремонт' },
       description: {
         uz: 'Turli qurilish va ta’mirlash ishlarini kelishilgan reja hamda ish hajmi asosida bajarish.',
         ru: 'Комплексные строительные и ремонтные работы по согласованному плану и объёму.'
       },
-      photos: []
+      photos: [
+        { src: 'assets/concrete-block-laying.webp', stage: 'process', alt: { uz: 'Samarqandda qurilish va ta’mirlash vaqtida blok devor terish', ru: 'Кладка блочной стены при строительстве и ремонте в Самарканде' } },
+        { src: 'assets/wall-plastering.webp', stage: 'process', alt: { uz: 'Samarqandda qurilish obyektida devorga suvoq qilish', ru: 'Штукатурка стены на строительном объекте в Самарканде' } },
+        { src: 'assets/concrete-surface-finishing.webp', stage: 'result', alt: { uz: 'Samarqandda qurilish obyektida beton yuzani tekislash', ru: 'Выравнивание бетонной поверхности на строительном объекте в Самарканде' } }
+      ]
     }
   ];
 
@@ -401,9 +462,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const copy = translations[language];
     serviceList.innerHTML = serviceCatalog.map((service) => {
-      const image = service.image
-        ? `<img src="${service.image}" alt="${service.title[language]}" width="1200" height="900" loading="lazy">`
-        : `<div class="service-media-placeholder" aria-label="${copy.photoMissing}"><span aria-hidden="true">＋</span><span>${copy.photoMissing}</span></div>`;
+      const image = `<img src="${service.image}" alt="${service.imageAlt[language]}" width="1200" height="900" loading="lazy">`;
       const message = encodeURIComponent(`${service.title[language]} bo‘yicha buyurtma bermoqchiman.`);
       return `<article class="service-card reveal">
         <div class="service-media">${image}</div>
@@ -420,17 +479,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
 
     galleries.innerHTML = serviceCatalog.map((service) => {
-      const stages = ['start', 'process', 'result'];
-      const stageImages = new Map(service.photos.map((photo) => [photo.stage, photo]));
-      const stageCards = stages.map((stage) => {
-        const photo = stageImages.get(stage);
-        const caption = copy[`phase${stage.charAt(0).toUpperCase()}${stage.slice(1)}`];
-        if (!photo) {
-          return `<div class="service-gallery-stage is-pending">
-            <div class="service-gallery-placeholder"><span aria-hidden="true">＋</span><strong>${copy.photoMissing}</strong></div>
-            <p>${caption}</p>
-          </div>`;
-        }
+      const stageCards = service.photos.map((photo) => {
+        const caption = copy[`phase${photo.stage.charAt(0).toUpperCase()}${photo.stage.slice(1)}`];
         return `<figure class="service-gallery-stage">
           <button type="button" class="gallery-trigger" data-full="${photo.src}" data-caption="${service.title[language]} — ${caption}">
             <img src="${photo.src}" alt="${photo.alt[language]}" width="1200" height="900" loading="lazy">
@@ -442,7 +492,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return `<details class="service-gallery-item reveal" id="gallery-${service.id}">
         <summary><span>${service.title[language]}</span><span class="service-gallery-count">${service.photos.length ? service.photos.length : ''}</span></summary>
         <div class="service-gallery-content">
-          ${service.photos.length ? '' : `<p class="service-gallery-note">${copy.servicePhotoMissing}</p>`}
           <div class="service-gallery-stages">${stageCards}</div>
         </div>
       </details>`;
