@@ -1,55 +1,462 @@
 document.addEventListener('DOMContentLoaded', () => {
   const translations = {
     uz: {
-      heroLabel: 'Samarqand bo‘ylab professional xizmat',
-      heroTitle: 'Beton teshish, devor kesish va olmosli burg‘ulash',
-      heroLead: '<strong>Samarqand shahri va viloyati bo‘ylab</strong> beton, temir-beton, monolit, poydevor va devorlarda quvur, ventilyatsiya, konditsioner hamda kabellar uchun aniq o‘lchamdagi teshiklar. Ishni <strong>Vohidbek</strong> — zamonaviy uskuna bilan tez, toza va aniq bajaradi.',
-      serviceDrilling: 'Beton teshish',
-      serviceDrillingDesc: 'Beton, temir-beton, monolit va fundamentlarda kabel, quvur, ventilyatsiya va konditsioner uchun aniq teshiklar.',
-      serviceWall: 'Devor kesish',
-      serviceWallDesc: 'G‘isht, beton va temir-beton devorlarda eshik, darcha, texnik o‘tish hamda yangi teshiklar uchun silliq kesish.',
-      serviceDiamond: 'Olmosli burg‘ulash',
-      serviceDiamondDesc: 'Olmosli koronka yordamida vertikal va gorizontal yo‘nalishda katta diametrli, ta’minot va kommunal teshiklar.',
-      cleanWork: 'Toza va changsiz ish',
-      preciseCut: 'Aniq va vibratsiyasiz kesim',
-      largeDiameter: 'Yirik diametr va aniq qo‘ymalar',
-      orderLink: 'Buyurtma berish →',
+      pageTitle: 'Samarqandda qurilish va ta’mirlash xizmatlari | Vohidbek',
+      metaDescription: 'Samarqandda beton teshish va kesish, beton quyish, suvoq, styajka, g‘isht va blok terish, elektrik, santexnik hamda ta’mirlash. Telefon: +998 99 771 91 39.',
+      ogTitle: 'Samarqandda qurilish va ta’mirlash xizmatlari — Vohidbek',
+      ogDescription: 'Beton, suvoq, pol, g‘isht, blok, elektrik, santexnik va ta’mirlash ishlari. Samarqand bo‘ylab buyurtma: +998 99 771 91 39.',
+      twitterDescription: 'Samarqand bo‘ylab qurilish, ta’mirlash, beton, elektrik va santexnik xizmatlari. Tel: +998 99 771 91 39',
+      ogLocale: 'uz_UZ',
+      heroLabel: 'Samarqand bo‘ylab qurilish va ta’mirlash xizmatlari',
+      heroTitle: 'Qurilish va ta’mirlash — puxta, aniq va ishonchli',
+      heroLead: '<strong>Samarqand shahri va viloyati bo‘ylab</strong> beton ishlari, devor terish, suvoq, styajka, elektrik va santexnik xizmatlar hamda universal ta’mirlash. Ishni <strong>Vohidbek</strong> bilan kelishib, puxta va tartibli bajartiring.',
+      brandSub: 'Qurilish va ta’mirlash',
+      heroCallLabel: 'Qo‘ng‘iroq qilish',
+      heroTelegramLabel: 'Telegramga yozish',
+      instagramLabel: 'Instagram',
+      footerCopyright: 'Vohidbek — qurilish va ta’mirlash xizmatlari (Samarqand bo‘ylab)',
+      highlightOneTitle: 'Aniq kelishuv',
+      highlightOneDesc: 'Ish turi va hajmi oldindan aniqlashtiriladi',
+      highlightTwoTitle: 'Mas’uliyatli yondashuv',
+      highlightTwoDesc: 'Har bir buyurtma bo‘yicha bevosita aloqa',
+      highlightThreeTitle: 'Samarqand bo‘ylab',
+      highlightThreeDesc: 'Shahar va viloyatda kelishilgan holda xizmat',
+      navBenefits: 'Afzalliklar',
+      navServices: 'Xizmatlar',
+      navGallery: 'Ishlar',
+      navProcess: 'Ish jarayoni',
+      navReviews: 'Mijozlar fikri',
+      navOrder: 'Buyurtma',
+      navFaq: 'Savollar',
+      benefitsEyebrow: 'Ishga yondashuv',
+      benefitsTitle: 'Reja asosida, mas’uliyat bilan bajariladigan ish',
+      benefitsDescription: 'Buyurtma tafsilotlari, ish hajmi va narx xizmat boshlanishidan oldin kelishib olinadi.',
+      benefitOneTitle: 'Kelishilgan ish hajmi',
+      benefitOneDescription: 'Xizmat turi va bajariladigan ish buyurtmadan oldin aniqlashtiriladi.',
+      benefitTwoTitle: 'To‘g‘ridan-to‘g‘ri aloqa',
+      benefitTwoDescription: 'Savol, manzil va qulay vaqtni usta bilan bevosita kelishasiz.',
+      benefitThreeTitle: 'Turli xizmatlar',
+      benefitThreeDescription: 'Beton va pardozlashdan elektrik, santexnik hamda ta’mirlashgacha.',
+      benefitFourTitle: 'Oldindan kelishilgan narx',
+      benefitFourDescription: 'Narx obyekt, ish sharoiti va hajmiga qarab buyurtmachi bilan kelishiladi.',
+      servicesEyebrow: 'Xizmat turlari',
+      servicesTitle: 'Qurilish va ta’mirlash xizmatlari',
+      servicesDescription: 'Har bir ish turi bo‘yicha maslahat va buyurtma uchun qo‘ng‘iroq qiling yoki Telegram orqali yozing.',
+      serviceGalleryEyebrow: 'Xizmatlar bo‘yicha galereya',
+      serviceGalleryTitle: 'Haqiqiy ishlar va bajarilish jarayoni',
+      serviceGalleryDescription: 'Faqat mavjud haqiqiy ish fotosuratlari ko‘rsatiladi. Hali yuborilmagan rasmlar o‘rniga soxta yoki stock suratlar qo‘yilmagan.',
+      servicePhotoMissing: 'Bu xizmat bo‘yicha haqiqiy ish fotosuratlari hali taqdim etilmagan.',
+      photoMissing: 'Haqiqiy foto kutilmoqda',
+      galleryLink: 'Galereyani ko‘rish',
+      callToOrder: 'Qo‘ng‘iroq',
+      telegramToOrder: 'Telegram',
+      phaseStart: 'Ish boshlanishi',
+      phaseProcess: 'Ish jarayoni',
+      phaseResult: 'Tayyor natija',
+      existingPhoto: 'Mavjud ish fotosurati',
+      legacyGalleryEyebrow: 'Ishlardan fotosuratlar',
+      legacyGalleryTitle: 'Mavjud loyiha fotosuratlari',
+      legacyGalleryDescription: 'Sahifadagi avvalgi ish fotosuratlari saqlangan. Kattaroq ko‘rish uchun rasm ustiga bosing.',
+      legacyGalleryOneTitle: 'Devorni gorizontal teshish',
+      legacyGalleryOneDescription: 'Olmosli uskuna bilan bajarilgan ish',
+      legacyGalleryTwoTitle: 'Vertikal burg‘ulash',
+      legacyGalleryTwoDescription: 'Pol, plita va poydevor ishlari',
+      processEyebrow: 'Qanday ishlaymiz?',
+      processTitle: 'Buyurtmadan ish yakunigacha — 3 qadam',
+      processDescription: 'Xizmat va ish tafsilotlarini oldindan kelishib, jarayonni sodda tashkil qilamiz.',
+      processStepOneTitle: 'Murojaat va maslahat',
+      processStepOneDescription: 'Qaysi xizmat kerakligini, manzil va ish haqida ma’lumotni telefon yoki Telegram orqali yuboring.',
+      processStepTwoTitle: 'Hajm va narxni kelishish',
+      processStepTwoDescription: 'Obyekt va ish tafsilotlarini ko‘rib, narx hamda qulay vaqtni oldindan muhokama qilamiz.',
+      processStepThreeTitle: 'Ishni bajarish',
+      processStepThreeDescription: 'Kelishilgan xizmatni Samarqand shahri va viloyati bo‘ylab bajarib topshiramiz.',
+      orderEyebrow: 'Tezkor buyurtma',
+      orderTitle: 'Xizmat haqida ma’lumot yuboring',
+      orderDescription: 'Xizmatni tanlab, manzil va ish tafsilotlarini yozing. Tayyor xabar Telegram orqali yuboriladi.',
+      formServiceLabel: 'Xizmat turi',
+      serviceDiamondForm: 'Olmosli beton teshish',
+      serviceWallForm: 'Devor kesish',
+      serviceConcreteForm: 'Beton quyish',
+      servicePlasterForm: 'Shuvoq qilish',
+      serviceScreedForm: 'Styajka qilish',
+      serviceBlockForm: 'Blok terish',
+      serviceBrickForm: 'G‘isht terish',
+      serviceElectricalForm: 'Elektrik ishlari',
+      servicePlumbingForm: 'Santexnik ishlari',
+      serviceGeneralForm: 'Universal qurilish va ta’mirlash',
+      formMaterialLabel: 'Material yoki ish sharoiti',
+      formMaterialPlaceholder: 'Masalan: beton, g‘isht, xona ichidagi ish...',
+      formSizeLabel: 'Taxminiy o‘lcham yoki ish hajmi',
+      formSizePlaceholder: 'Masalan: 2 xona, 10 m², 100 mm...',
+      formCountLabel: 'Taxminiy ish hajmi',
+      formCountPlaceholder: 'Masalan: 2 ta teshik yoki 15 m²',
+      formLocationLabel: 'Manzil (Samarqand bo‘ylab)',
+      formLocationPlaceholder: 'Masalan: Samarqand shahri, Urgut, Pastdarg‘om...',
+      formNoteLabel: 'Qo‘shimcha izoh (ixtiyoriy)',
+      formNotePlaceholder: 'Ish hajmi, obyekt yoki qulay vaqt haqida yozing...',
+      formPriceTitle: 'Narx ish turi va hajmiga qarab kelishiladi.',
+      formPriceDescription: 'Yakuniy narx obyekt, ish sharoiti va bajariladigan ishlar hajmiga bog‘liq.',
+      faqEyebrow: 'Ko‘p so‘raladigan savollar',
+      faqTitle: 'Buyurtmadan oldin bilish foydali',
+      faqOneQuestion: 'Qaysi hududlarda xizmat ko‘rsatasiz?',
+      faqOneAnswer: 'Samarqand shahri va viloyati bo‘ylab manzil va vaqtni oldindan kelishib xizmat ko‘rsatamiz.',
+      faqTwoQuestion: 'Qaysi qurilish va ta’mirlash xizmatlariga buyurtma berish mumkin?',
+      faqTwoAnswer: 'Beton, suvoq, styajka, blok va g‘isht terish, elektrik, santexnik hamda universal ta’mirlash xizmatlari mavjud.',
+      faqThreeQuestion: 'Narx qanday belgilanadi?',
+      faqThreeAnswer: 'Narx xizmat turi, ish hajmi, obyekt sharoiti va manzilga qarab buyurtmachi bilan kelishiladi.',
+      faqFourQuestion: 'Ishni qanday buyurtma qilaman?',
+      faqFourAnswer: 'Telefon qiling yoki Telegram orqali xizmat nomi, obyekt manzili va ish tafsilotlarini yuboring.',
+      contactTitle: 'Qurilish yoki ta’mirlash ishlarini boshlaymizmi?',
+      contactArea: 'Samarqand shahri va viloyati bo‘ylab',
+      contactDescription: 'xizmat ko‘rsatamiz. Maslahat yoki buyurtma uchun qo‘ng‘iroq qiling yoxud Telegram orqali ish tafsilotlarini yuboring.',
+      legacyServiceGroup: 'Qo‘shimcha ish turlari',
+      legacyVentilation: 'Ventilyatsiya / vityajka',
+      legacyAirConditioning: 'Konditsioner trassasi',
+      legacyPlumbing: 'Santexnika / kanalizatsiya quvuri',
+      legacyElectrical: 'Elektr kabel / kommunikatsiya',
+      legacyFoundation: 'Poydevor (fundament) teshish',
+      legacyOther: 'Boshqa turdagi teshish',
+      messageGreeting: 'Assalomu alaykum, Vohidbek!',
+      messageRequest: 'Xizmat bo‘yicha ma’lumot olmoqchi edim:',
+      messageService: 'Xizmat turi',
+      messageMaterial: 'Material / sharoit',
+      messageSize: 'Taxminiy o‘lcham',
+      messageQuantity: 'Taxminiy miqdor',
+      messageLocation: 'Manzil',
+      messageNote: 'Izoh',
+      messagePriceQuestion: 'Narxi va qachon kela olishingizni ayta olasizmi?',
+      menuOpen: 'Menyuni ochish',
+      menuClose: 'Menyuni yopish',
+      switchToRussian: 'Rus tiliga o‘tish',
+      switchToUzbek: 'O‘zbek tiliga o‘tish',
+      summaryLabel: 'Tayyor so‘rov matni',
+      summaryTitle: 'Tayyor xabar',
+      summaryDescription: 'Tayyor xabarni Telegram orqali yuboring, nusxalang yoki telefon qiling:',
+      telegramSend: 'Telegramga yuborish',
+      copyMessage: 'Xabarni nusxalash',
+      copyInstagram: 'Nusxalab Instagramni ochish',
+      callLabel: 'Qo‘ng‘iroq: +998 99 771 91 39',
+      copySuccess: 'Matn nusxalandi. Endi uni xabarga joylashingiz mumkin.',
+      copyFailure: 'Nusxalab bo‘lmadi, matnni qo‘lda belgilang.',
+      instagramReady: 'Matn nusxalandi — Instagram ochilmoqda, xabarga joylab yuboring.',
       reviewsEyebrow: 'Mijozlar fikri',
-      reviewsTitle: 'Ish sifati mijozlarimiz tomonidan tasdiqlangan',
-      reviewOne: '“Tez kelib, konditsioner uchun teshikni toza va aniq ochib berdi. Beton yoriqmadi, xonani changsiz qoldirdi.”',
-      reviewOneName: 'Aziz, Samarqand',
-      reviewTwo: '“Obyekt uchun bir nechta teshik ochish kerak edi. Narx oldindan kelishildi, ishlar belgilangan vaqtda tugadi.”',
-      reviewTwoName: 'Sherzod, Jomboy',
-      reviewThree: '“Devor kesish ishi juda professional bajarildi. Xizmatdan to‘liq mamnunman, yaqinlarga tavsiya qilaman.”',
-      reviewThreeName: 'Dilshod, Kattaqo‘rg‘on'
+      reviewsTitle: 'Haqiqiy mijozlar fikri',
+      reviewsEmpty: 'Hozircha e’lon qilish uchun tasdiqlangan fikrlar yo‘q. Haqiqiy mijozlar fikrlari kelib tushgach, shu yerda joylanadi.'
     },
     ru: {
-      heroLabel: 'Профессиональная услуга по Самарканду',
-      heroTitle: 'Алмазное бурение бетона, резка стен',
-      heroLead: '<strong>По городу и области Самарканд</strong> выполняем точные отверстия в бетоне, железобетоне, монолитных конструкциях и фундаментах для труб, вентиляции, кондиционеров и кабелей. Работы выполняет <strong>Вохидбек</strong> современным оборудованием — быстро, чисто и точно.',
-      serviceDrilling: 'Технологические отверстия в бетоне',
-      serviceDrillingDesc: 'Точные отверстия в бетоне, железобетоне, монолитах и фундаментах для кабеля, труб, вентиляции и кондиционера.',
-      serviceWall: 'Резка стен',
-      serviceWallDesc: 'Аккуратная резка кирпичных, бетонных и железобетонных стен для дверей, окон и технических проходов.',
-      serviceDiamond: 'Алмазное бурение',
-      serviceDiamondDesc: 'Алмазные коронки для вертикального и горизонтального бурения отверстий большого диаметра.',
-      cleanWork: 'Чистая работа без пыли',
-      preciseCut: 'Точный рез без вибрации',
-      largeDiameter: 'Большие диаметры и точные проходы',
-      orderLink: 'Заказать →',
+      pageTitle: 'Строительство и ремонт в Самарканде | Вохидбек',
+      metaDescription: 'Строительные и ремонтные услуги в Самарканде: бетон, штукатурка, стяжка, кладка, электрика и сантехника. Телефон: +998 99 771 91 39.',
+      ogTitle: 'Строительство и ремонт в Самарканде — Вохидбек',
+      ogDescription: 'Бетонные и отделочные работы, кладка, электрика, сантехника и ремонт. Заказ по Самарканду: +998 99 771 91 39.',
+      twitterDescription: 'Строительные и ремонтные услуги в Самарканде: бетон, электрика, сантехника. Тел.: +998 99 771 91 39.',
+      ogLocale: 'ru_RU',
+      heroLabel: 'Строительство и ремонт по Самарканду',
+      heroTitle: 'Строительство и ремонт — качественно и надёжно',
+      heroLead: '<strong>По городу и области Самарканд</strong> выполняем бетонные работы, кладку, штукатурку, стяжку, электромонтаж, сантехнические работы и ремонт. Обсудите задачу с <strong>Вохидбеком</strong> — выполним аккуратно и добросовестно.',
+      brandSub: 'Строительство и ремонт',
+      heroCallLabel: 'Позвонить',
+      heroTelegramLabel: 'Написать в Telegram',
+      instagramLabel: 'Instagram',
+      footerCopyright: 'Вохидбек — строительные и ремонтные услуги (Самарканд)',
+      highlightOneTitle: 'Чёткая договорённость',
+      highlightOneDesc: 'Вид и объём работ согласуем заранее',
+      highlightTwoTitle: 'Ответственный подход',
+      highlightTwoDesc: 'Прямая связь по каждому заказу',
+      highlightThreeTitle: 'По Самарканду',
+      highlightThreeDesc: 'Выезд по городу и области по договорённости',
+      navBenefits: 'Преимущества',
+      navServices: 'Услуги',
+      navGallery: 'Работы',
+      navProcess: 'Этапы работ',
+      navReviews: 'Отзывы',
+      navOrder: 'Заказать',
+      navFaq: 'Вопросы',
+      benefitsEyebrow: 'Наш подход',
+      benefitsTitle: 'Работа по плану и с ответственностью',
+      benefitsDescription: 'Детали заказа, объём и стоимость согласуются до начала работ.',
+      benefitOneTitle: 'Согласованный объём',
+      benefitOneDescription: 'До заказа уточняем вид услуги и перечень работ.',
+      benefitTwoTitle: 'Прямая связь',
+      benefitTwoDescription: 'Обсудите вопросы, адрес и время напрямую с мастером.',
+      benefitThreeTitle: 'Разные виды услуг',
+      benefitThreeDescription: 'От бетонных и отделочных работ до электрики, сантехники и ремонта.',
+      benefitFourTitle: 'Стоимость по договорённости',
+      benefitFourDescription: 'Цена согласуется с заказчиком с учётом объекта и объёма работ.',
+      servicesEyebrow: 'Наши услуги',
+      servicesTitle: 'Строительство и ремонт',
+      servicesDescription: 'Позвоните или напишите в Telegram, чтобы обсудить задачу и заказать любую услугу.',
+      serviceGalleryEyebrow: 'Галерея по услугам',
+      serviceGalleryTitle: 'Реальные работы и процесс выполнения',
+      serviceGalleryDescription: 'Показываем только имеющиеся фотографии реальных работ. Не предоставленные фотографии не заменяем вымышленными или стоковыми.',
+      servicePhotoMissing: 'Фотографии реальных работ по этой услуге пока не предоставлены.',
+      photoMissing: 'Ожидаем реальное фото',
+      galleryLink: 'Открыть галерею',
+      callToOrder: 'Позвонить',
+      telegramToOrder: 'Telegram',
+      phaseStart: 'Начало работ',
+      phaseProcess: 'В процессе',
+      phaseResult: 'Готовый результат',
+      existingPhoto: 'Фото имеющейся работы',
+      legacyGalleryEyebrow: 'Фотографии работ',
+      legacyGalleryTitle: 'Фотографии имеющихся проектов',
+      legacyGalleryDescription: 'Сохранили фотографии работ с прежней версии сайта. Нажмите на фото, чтобы увеличить.',
+      legacyGalleryOneTitle: 'Горизонтальное бурение стены',
+      legacyGalleryOneDescription: 'Работа алмазным оборудованием',
+      legacyGalleryTwoTitle: 'Вертикальное бурение',
+      legacyGalleryTwoDescription: 'Работы по полу, плите и фундаменту',
+      processEyebrow: 'Как мы работаем?',
+      processTitle: 'От заказа до завершения — 3 шага',
+      processDescription: 'Заранее согласуем услугу и детали, чтобы организовать работу просто и понятно.',
+      processStepOneTitle: 'Обращение и консультация',
+      processStepOneDescription: 'Напишите или позвоните: укажите нужную услугу, адрес и детали работы.',
+      processStepTwoTitle: 'Согласование объёма и цены',
+      processStepTwoDescription: 'Обсудим объект и детали, заранее согласуем стоимость и удобное время.',
+      processStepThreeTitle: 'Выполнение работ',
+      processStepThreeDescription: 'Выполним согласованную услугу по городу и области Самарканд.',
+      orderEyebrow: 'Быстрый заказ',
+      orderTitle: 'Отправьте информацию об услуге',
+      orderDescription: 'Выберите услугу и укажите адрес и детали. Готовое сообщение можно отправить в Telegram.',
+      formServiceLabel: 'Вид услуги',
+      serviceDiamondForm: 'Алмазное бурение бетона',
+      serviceWallForm: 'Резка стен',
+      serviceConcreteForm: 'Заливка бетона',
+      servicePlasterForm: 'Штукатурные работы',
+      serviceScreedForm: 'Устройство стяжки',
+      serviceBlockForm: 'Кладка блоков',
+      serviceBrickForm: 'Кирпичная кладка',
+      serviceElectricalForm: 'Электромонтажные работы',
+      servicePlumbingForm: 'Сантехнические работы',
+      serviceGeneralForm: 'Комплексное строительство и ремонт',
+      formMaterialLabel: 'Материал или условия работы',
+      formMaterialPlaceholder: 'Например: бетон, кирпич, работы внутри помещения...',
+      formSizeLabel: 'Ориентировочный размер или объём работ',
+      formSizePlaceholder: 'Например: 2 комнаты, 10 м², 100 мм...',
+      formCountLabel: 'Примерный объём работ',
+      formCountPlaceholder: 'Например: 2 отверстия или 15 м²',
+      formLocationLabel: 'Адрес (по Самарканду)',
+      formLocationPlaceholder: 'Например: город Самарканд, Ургут, Пастдаргом...',
+      formNoteLabel: 'Дополнительная информация (необязательно)',
+      formNotePlaceholder: 'Укажите объём работ, объект или удобное время...',
+      formPriceTitle: 'Стоимость согласуется с учётом вида и объёма работ.',
+      formPriceDescription: 'Итоговая цена зависит от объекта, условий и перечня работ.',
+      faqEyebrow: 'Частые вопросы',
+      faqTitle: 'Что полезно знать перед заказом',
+      faqOneQuestion: 'В каких районах вы работаете?',
+      faqOneAnswer: 'Работаем по городу и области Самарканд; адрес и время согласуем заранее.',
+      faqTwoQuestion: 'Какие строительные и ремонтные услуги можно заказать?',
+      faqTwoAnswer: 'Бетонные и отделочные работы, стяжку, кладку блоков и кирпича, электрику, сантехнику и комплексный ремонт.',
+      faqThreeQuestion: 'Как определяется стоимость?',
+      faqThreeAnswer: 'Цена согласуется с заказчиком с учётом услуги, объёма работ, условий объекта и адреса.',
+      faqFourQuestion: 'Как оформить заказ?',
+      faqFourAnswer: 'Позвоните или отправьте в Telegram название услуги, адрес объекта и описание работ.',
+      contactTitle: 'Начнём строительные или ремонтные работы?',
+      contactArea: 'По городу и области Самарканд',
+      contactDescription: 'оказываем услуги. Для консультации или заказа позвоните либо отправьте детали работ в Telegram.',
+      legacyServiceGroup: 'Дополнительные виды работ',
+      legacyVentilation: 'Вентиляция / вытяжка',
+      legacyAirConditioning: 'Трасса кондиционера',
+      legacyPlumbing: 'Водопровод / канализация',
+      legacyElectrical: 'Электрокабель / коммуникации',
+      legacyFoundation: 'Бурение фундамента',
+      legacyOther: 'Другие виды бурения',
+      messageGreeting: 'Здравствуйте, Вохидбек!',
+      messageRequest: 'Хотел(а) бы узнать об услуге:',
+      messageService: 'Вид услуги',
+      messageMaterial: 'Материал / условия',
+      messageSize: 'Ориентировочный размер',
+      messageQuantity: 'Примерный объём',
+      messageLocation: 'Адрес',
+      messageNote: 'Комментарий',
+      messagePriceQuestion: 'Подскажите стоимость и когда сможете приехать?',
+      menuOpen: 'Открыть меню',
+      menuClose: 'Закрыть меню',
+      switchToRussian: 'Переключить на русский',
+      switchToUzbek: 'Переключить на узбекский',
+      summaryLabel: 'Текст заявки',
+      summaryTitle: 'Готовое сообщение',
+      summaryDescription: 'Отправьте сообщение через Telegram, скопируйте его или позвоните:',
+      telegramSend: 'Отправить в Telegram',
+      copyMessage: 'Скопировать сообщение',
+      copyInstagram: 'Скопировать и открыть Instagram',
+      callLabel: 'Позвонить: +998 99 771 91 39',
+      copySuccess: 'Текст скопирован. Теперь вставьте его в сообщение.',
+      copyFailure: 'Не удалось скопировать. Выделите и скопируйте текст вручную.',
+      instagramReady: 'Текст скопирован — откроется Instagram, вставьте его в сообщение.',
       reviewsEyebrow: 'Отзывы клиентов',
-      reviewsTitle: 'Качество подтверждают наши клиенты',
-      reviewOne: '«Быстро приехали и аккуратно сделали отверстие для кондиционера. Без трещин и лишней пыли.»',
-      reviewOneName: 'Азиз, Самарканд',
-      reviewTwo: '«Нужно было сделать несколько отверстий на объекте. Цена была согласована заранее, все сделали в срок.»',
-      reviewTwoName: 'Шерзод, Джомбой',
-      reviewThree: '«Резка стены выполнена профессионально. Очень доволен и могу рекомендовать знакомым.»',
-      reviewThreeName: 'Дильшод, Каттакурган'
+      reviewsTitle: 'Отзывы реальных клиентов',
+      reviewsEmpty: 'Пока нет подтверждённых отзывов для публикации. Разместим здесь отзывы настоящих клиентов, когда получим их.'
     }
   };
 
+  const serviceCatalog = [
+    {
+      id: 'diamond-concrete-drilling',
+      image: 'assets/concrete-core.jpg',
+      title: { uz: 'Olmosli beton teshish', ru: 'Алмазное бурение бетона' },
+      description: {
+        uz: 'Beton va temir-betonda quvur, kabel, ventilyatsiya va boshqa kommunikatsiyalar uchun aniq teshiklar.',
+        ru: 'Точные отверстия в бетоне и железобетоне для труб, кабелей, вентиляции и других коммуникаций.'
+      },
+      photos: [
+        { src: 'assets/ish-devor.jpg', stage: 'process', alt: { uz: 'Beton devorni olmosli uskuna bilan burg‘ulash jarayoni', ru: 'Алмазное бурение бетонной стены' } },
+        { src: 'assets/concrete-core.jpg', stage: 'result', alt: { uz: 'Beton teshishdan keyingi silliq teshik va olingan beton yadro', ru: 'Готовое отверстие и извлечённый бетонный керн' } }
+      ]
+    },
+    {
+      id: 'wall-cutting',
+      image: 'assets/ish-devor.jpg',
+      title: { uz: 'Devor kesish', ru: 'Резка стен' },
+      description: {
+        uz: 'Beton va g‘isht devorlarda eshik, texnik o‘tish va loyiha bo‘yicha kesish ishlari.',
+        ru: 'Резка бетонных и кирпичных стен для дверей, технических проёмов и перепланировки.'
+      },
+      photos: []
+    },
+    {
+      id: 'concrete-pouring',
+      image: null,
+      title: { uz: 'Beton quyish', ru: 'Заливка бетона' },
+      description: {
+        uz: 'Loyiha va maydon sharoitiga muvofiq beton qorishmasini tayyorlash, quyish va tekislash.',
+        ru: 'Подготовка, заливка и выравнивание бетонной смеси с учётом объекта и проекта.'
+      },
+      photos: []
+    },
+    {
+      id: 'plastering',
+      image: null,
+      title: { uz: 'Shuvoq qilish', ru: 'Штукатурные работы' },
+      description: {
+        uz: 'Devor va yuzalarni keyingi pardozlash uchun tekislash va shuvoq qilish.',
+        ru: 'Выравнивание и штукатурка стен под последующую отделку.'
+      },
+      photos: []
+    },
+    {
+      id: 'floor-screed',
+      image: null,
+      title: { uz: 'Styajka qilish', ru: 'Устройство стяжки' },
+      description: {
+        uz: 'Pol asosini tayyorlash va tekis, mustahkam sement styajka yotqizish.',
+        ru: 'Подготовка основания и устройство ровной прочной цементной стяжки пола.'
+      },
+      photos: []
+    },
+    {
+      id: 'block-laying',
+      image: null,
+      title: { uz: 'Blok terish', ru: 'Кладка блоков' },
+      description: {
+        uz: 'Loyiha o‘lchamlariga rioya qilgan holda devor va to‘siqlarni blokdan terish.',
+        ru: 'Кладка стен и перегородок из блоков с соблюдением размеров проекта.'
+      },
+      photos: []
+    },
+    {
+      id: 'bricklaying',
+      image: null,
+      title: { uz: 'G‘isht terish', ru: 'Кирпичная кладка' },
+      description: {
+        uz: 'Ichki va tashqi devorlar uchun g‘isht terish va choklarni tartibli bajarish.',
+        ru: 'Кирпичная кладка внутренних и наружных стен с аккуратной расшивкой швов.'
+      },
+      photos: []
+    },
+    {
+      id: 'electrical-work',
+      image: null,
+      title: { uz: 'Elektrik ishlari', ru: 'Электромонтажные работы' },
+      description: {
+        uz: 'Uy va obyektlarda elektr simlari, rozetkalar, yoritish va boshqa elektrik ishlari.',
+        ru: 'Электропроводка, розетки, освещение и другие электромонтажные работы в доме и на объекте.'
+      },
+      photos: []
+    },
+    {
+      id: 'plumbing-work',
+      image: null,
+      title: { uz: 'Santexnik ishlari', ru: 'Сантехнические работы' },
+      description: {
+        uz: 'Suv ta’minoti, oqova, quvur va santexnika jihozlarini o‘rnatish hamda ta’mirlash.',
+        ru: 'Монтаж и ремонт водопровода, канализации, труб и сантехнического оборудования.'
+      },
+      photos: []
+    },
+    {
+      id: 'general-construction',
+      image: null,
+      title: { uz: 'Universal qurilish va ta’mirlash', ru: 'Комплексное строительство и ремонт' },
+      description: {
+        uz: 'Turli qurilish va ta’mirlash ishlarini kelishilgan reja hamda ish hajmi asosida bajarish.',
+        ru: 'Комплексные строительные и ремонтные работы по согласованному плану и объёму.'
+      },
+      photos: []
+    }
+  ];
+
+  const renderServices = (language) => {
+    const serviceList = document.getElementById('services-list');
+    const galleries = document.getElementById('service-galleries-list');
+    if (!serviceList || !galleries) return;
+
+    const copy = translations[language];
+    serviceList.innerHTML = serviceCatalog.map((service) => {
+      const image = service.image
+        ? `<img src="${service.image}" alt="${service.title[language]}" width="1200" height="900" loading="lazy">`
+        : `<div class="service-media-placeholder" aria-label="${copy.photoMissing}"><span aria-hidden="true">＋</span><span>${copy.photoMissing}</span></div>`;
+      const message = encodeURIComponent(`${service.title[language]} bo‘yicha buyurtma bermoqchiman.`);
+      return `<article class="service-card reveal">
+        <div class="service-media">${image}</div>
+        <div class="service-body">
+          <h3>${service.title[language]}</h3>
+          <p>${service.description[language]}</p>
+          <div class="service-actions">
+            <a href="tel:+998997719139" class="btn btn-gold btn-sm">${copy.callToOrder}</a>
+            <a href="https://t.me/Vohidbekmamadaliyev?text=${message}" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm">${copy.telegramToOrder}</a>
+          </div>
+          <a href="#gallery-${service.id}" class="service-link">${copy.galleryLink} →</a>
+        </div>
+      </article>`;
+    }).join('');
+
+    galleries.innerHTML = serviceCatalog.map((service) => {
+      const stages = ['start', 'process', 'result'];
+      const stageImages = new Map(service.photos.map((photo) => [photo.stage, photo]));
+      const stageCards = stages.map((stage) => {
+        const photo = stageImages.get(stage);
+        const caption = copy[`phase${stage.charAt(0).toUpperCase()}${stage.slice(1)}`];
+        if (!photo) {
+          return `<div class="service-gallery-stage is-pending">
+            <div class="service-gallery-placeholder"><span aria-hidden="true">＋</span><strong>${copy.photoMissing}</strong></div>
+            <p>${caption}</p>
+          </div>`;
+        }
+        return `<figure class="service-gallery-stage">
+          <button type="button" class="gallery-trigger" data-full="${photo.src}" data-caption="${service.title[language]} — ${caption}">
+            <img src="${photo.src}" alt="${photo.alt[language]}" width="1200" height="900" loading="lazy">
+          </button>
+          <figcaption class="gallery-caption"><strong>${caption}</strong><span>${copy.existingPhoto}</span></figcaption>
+        </figure>`;
+      }).join('');
+
+      return `<details class="service-gallery-item reveal" id="gallery-${service.id}">
+        <summary><span>${service.title[language]}</span><span class="service-gallery-count">${service.photos.length ? service.photos.length : ''}</span></summary>
+        <div class="service-gallery-content">
+          ${service.photos.length ? '' : `<p class="service-gallery-note">${copy.servicePhotoMissing}</p>`}
+          <div class="service-gallery-stages">${stageCards}</div>
+        </div>
+      </details>`;
+    }).join('');
+
+    const linkedGallery = window.location.hash.startsWith('#gallery-')
+      ? document.getElementById(window.location.hash.slice(1))
+      : null;
+    if (linkedGallery instanceof HTMLDetailsElement) linkedGallery.open = true;
+  };
+
   const languageToggle = document.getElementById('language-toggle');
-  let currentLanguage = localStorage.getItem('site-language') === 'ru' ? 'ru' : 'uz';
+  const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+  let currentLanguage = requestedLanguage === 'ru' || (!requestedLanguage && localStorage.getItem('site-language') === 'ru') ? 'ru' : 'uz';
 
   const setLanguage = (language) => {
     currentLanguage = language;
@@ -57,24 +464,50 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-i18n]').forEach((element) => {
       const key = element.dataset.i18n;
       if (!translations[language][key]) return;
-      if (element.classList.contains('hero-lead')) {
+      if (element.hasAttribute('placeholder')) {
+        element.setAttribute('placeholder', translations[language][key]);
+      } else if (element.classList.contains('hero-lead')) {
         element.innerHTML = translations[language][key];
       } else {
         element.textContent = translations[language][key];
       }
     });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
+      const key = element.dataset.i18nAriaLabel;
+      if (translations[language][key]) {
+        element.setAttribute('aria-label', translations[language][key]);
+      }
+    });
+    const legacyServiceGroup = document.querySelector('#field-service optgroup');
+    if (legacyServiceGroup) {
+      legacyServiceGroup.label = translations[language].legacyServiceGroup;
+    }
+    renderServices(language);
     if (languageToggle) {
       languageToggle.textContent = language === 'uz' ? 'РУ' : 'UZ';
-      languageToggle.setAttribute('aria-label', language === 'uz' ? 'Rus tiliga o‘tish' : 'O‘zbek tiliga o‘tish');
+      languageToggle.setAttribute('aria-label', translations[language][language === 'uz' ? 'switchToRussian' : 'switchToUzbek']);
     }
-    document.title = language === 'ru'
-      ? 'Алмазное бурение бетона и резка стен в Самарканде | Вохидбек'
-      : 'Samarqandda beton teshish, devor kesish va olmosli burg‘ulash | Vohidbek';
+    document.title = translations[language].pageTitle;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', translations[language].metaDescription);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', translations[language].ogTitle);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', translations[language].ogDescription);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', translations[language].ogLocale);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', translations[language].ogTitle);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', translations[language].twitterDescription);
+    const localizedUrl = new URL(window.location.href);
+    if (language === 'ru') localizedUrl.searchParams.set('lang', 'ru');
+    else localizedUrl.searchParams.delete('lang');
+    window.history.replaceState({}, '', localizedUrl);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', localizedUrl.origin + localizedUrl.pathname + localizedUrl.search);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', localizedUrl.origin + localizedUrl.pathname + localizedUrl.search);
     localStorage.setItem('site-language', language);
   };
 
   if (languageToggle) {
-    languageToggle.addEventListener('click', () => setLanguage(currentLanguage === 'uz' ? 'ru' : 'uz'));
+    languageToggle.addEventListener('click', () => {
+      setLanguage(currentLanguage === 'uz' ? 'ru' : 'uz');
+      updatePreview();
+    });
   }
   setLanguage(currentLanguage);
 
@@ -96,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const setMenuOpen = (isOpen) => {
     if (!menuToggle || !navLinks) return;
     menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Menyuni yopish' : 'Menyuni ochish');
+    menuToggle.setAttribute('aria-label', translations[currentLanguage][isOpen ? 'menuClose' : 'menuOpen']);
     menuToggle.innerHTML = isOpen ? closeIcon : hamburgerIcon;
     navLinks.classList.toggle('is-open', isOpen);
   };
@@ -127,27 +560,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const fieldNote = document.getElementById('field-note');
 
   const buildMessage = () => {
-    const service = fieldService.value;
+    const service = fieldService.selectedOptions[0]?.textContent || fieldService.value;
     const material = fieldMaterial.value;
     const diameter = fieldDiameter.value;
-    const count = Math.max(1, parseInt(fieldCount.value || '1', 10));
+    const count = fieldCount.value.trim();
     const location = fieldLocation.value.trim();
     const note = fieldNote.value.trim();
 
     const lines = [
-      'Assalomu alaykum, Vohidbek!',
-      'Almazni bur bilan beton teshish bo‘yicha ma’lumot olmoqchi edim:',
+      translations[currentLanguage].messageGreeting,
+      translations[currentLanguage].messageRequest,
       '',
-      `• Ish turi: ${service}`,
-      `• Material: ${material}`,
-      `• Taxminiy diametr: ${diameter}`,
-      `• Teshiklar soni: ${count} dona`,
+      `• ${translations[currentLanguage].messageService}: ${service}`,
     ];
 
-    if (location) lines.push(`• Hudud/manzil: ${location}`);
-    if (note) lines.push(`• Izoh: ${note}`);
+    if (material) lines.push(`• ${translations[currentLanguage].messageMaterial}: ${material}`);
+    if (diameter) lines.push(`• ${translations[currentLanguage].messageSize}: ${diameter}`);
+    if (count) lines.push(`• ${translations[currentLanguage].messageQuantity}: ${count}`);
+    if (location) lines.push(`• ${translations[currentLanguage].messageLocation}: ${location}`);
+    if (note) lines.push(`• ${translations[currentLanguage].messageNote}: ${note}`);
 
-    lines.push('', 'Narxi va qachon kela olishingizni ayta olasizmi?');
+    lines.push('', translations[currentLanguage].messagePriceQuestion);
     return lines.join('\n');
   };
 
@@ -207,7 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
       const ok = await copyMessage();
-      showFeedback(ok ? 'Matn nusxalandi! Endi uni Instagram yoki SMSga yuborishingiz mumkin.' : 'Nusxalab bo‘lmadi, matnni qo‘lda belgilang.');
+      showFeedback(ok ? translations[currentLanguage].copySuccess : translations[currentLanguage].copyFailure);
     });
   }
 
@@ -215,7 +648,7 @@ document.addEventListener('DOMContentLoaded', () => {
     igSendBtn.addEventListener('click', async () => {
       const ok = await copyMessage();
       if (ok) {
-        showFeedback('Matn nusxalandi — Instagram ochilmoqda, xabarga joylab yuboring.');
+        showFeedback(translations[currentLanguage].instagramReady);
       }
     });
   }
@@ -247,19 +680,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeLightbox = () => {
     if (!lightbox || lightbox.hidden) return;
     lightbox.hidden = true;
-    lightboxImg.src = '';
+    lightboxImg.removeAttribute('src');
     document.body.style.overflow = '';
   };
 
-  document.querySelectorAll('.gallery-trigger').forEach((btn) => {
-    btn.addEventListener('click', () => {
+  document.addEventListener('click', (event) => {
+    const btn = event.target.closest('.gallery-trigger');
+    if (btn) {
       if (!lightbox || !lightboxImg || !lightboxCaption) return;
       lightboxImg.src = btn.dataset.full || '';
       lightboxImg.alt = btn.dataset.caption || '';
       lightboxCaption.textContent = btn.dataset.caption || '';
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
-    });
+    }
+
+    const galleryLink = event.target.closest('.service-link[href^="#gallery-"]');
+    if (galleryLink) {
+      const gallery = document.getElementById(galleryLink.hash.slice(1));
+      if (gallery instanceof HTMLDetailsElement) gallery.open = true;
+    }
   });
 
   if (lightbox) {
