@@ -1,15 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
   const translations = {
     uz: {
-      pageTitle: 'Samarqandda qurilish va ta’mirlash xizmatlari | Vohidbek',
-      metaDescription: 'Samarqandda beton teshish va kesish, beton quyish, suvoq, styajka, g‘isht va blok terish, elektrik, santexnik hamda ta’mirlash. Telefon: +998 99 771 91 39.',
-      ogTitle: 'Samarqandda qurilish va ta’mirlash xizmatlari — Vohidbek',
-      ogDescription: 'Beton, suvoq, pol, g‘isht, blok, elektrik, santexnik va ta’mirlash ishlari. Samarqand bo‘ylab buyurtma: +998 99 771 91 39.',
-      twitterDescription: 'Samarqand bo‘ylab qurilish, ta’mirlash, beton, elektrik va santexnik xizmatlari. Tel: +998 99 771 91 39',
+      pageTitle: 'Almazni beton teshish Samarqand | Vohidbek',
+      metaDescription: 'Samarqandda almazni beton teshish, devor kesish, beton quyish, styajka va shuvoq ishlari. Qo‘ng‘iroq qiling yoki Telegram orqali yozing.',
+      ogTitle: 'Almazni beton teshish Samarqand | Vohidbek',
+      ogDescription: 'Samarqandda almazni beton teshish, devor kesish, beton quyish, styajka va shuvoq ishlari. Qo‘ng‘iroq qiling yoki Telegram orqali yozing.',
+      twitterDescription: 'Samarqandda almazni beton teshish, devor kesish, beton quyish, styajka va shuvoq ishlari. Qo‘ng‘iroq qiling yoki Telegram orqali yozing.',
       ogLocale: 'uz_UZ',
-      heroLabel: 'Samarqand bo‘ylab qurilish va ta’mirlash xizmatlari',
-      heroTitle: 'Qurilish va ta’mirlash — puxta, aniq va ishonchli',
-      heroLead: '<strong>Samarqand shahri va viloyati bo‘ylab</strong> beton ishlari, devor terish, suvoq, styajka, elektrik va santexnik xizmatlar hamda universal ta’mirlash. Ishni <strong>Vohidbek</strong> bilan kelishib, puxta va tartibli bajartiring.',
+      heroLabel: 'Samarqand bo‘ylab almazni beton teshish',
+      heroTitle: 'Almazni beton teshish va qurilish ishlari',
+      heroLead: 'Samarqand bo‘ylab. Beton va temir-betonda aniq teshiklar, devor kesish, beton quyish, styajka va shuvoq. Toza va aniq ish.',
       brandSub: 'Qurilish va ta’mirlash',
       heroCallLabel: 'Qo‘ng‘iroq qilish',
       heroTelegramLabel: 'Telegramga yozish',
@@ -46,8 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
       serviceGalleryTitle: 'Haqiqiy ishlar va bajarilish jarayoni',
       serviceGalleryDescription: 'Taqdim qilingan ish rasmlari mos xizmatlar bo‘yicha saralangan.',
       galleryLink: 'Galereyani ko‘rish',
-      callToOrder: 'Qo‘ng‘iroq',
-      telegramToOrder: 'Telegram',
       phaseStart: 'Ish boshlanishi',
       phaseProcess: 'Ish jarayoni',
       phaseResult: 'Tayyor natija',
@@ -142,15 +140,15 @@ document.addEventListener('DOMContentLoaded', () => {
       reviewsEmpty: 'Hozircha e’lon qilish uchun tasdiqlangan fikrlar yo‘q. Haqiqiy mijozlar fikrlari kelib tushgach, shu yerda joylanadi.'
     },
     ru: {
-      pageTitle: 'Строительство и ремонт в Самарканде | Вохидбек',
-      metaDescription: 'Строительные и ремонтные услуги в Самарканде: бетон, штукатурка, стяжка, кладка, электрика и сантехника. Телефон: +998 99 771 91 39.',
-      ogTitle: 'Строительство и ремонт в Самарканде — Вохидбек',
-      ogDescription: 'Бетонные и отделочные работы, кладка, электрика, сантехника и ремонт. Заказ по Самарканду: +998 99 771 91 39.',
-      twitterDescription: 'Строительные и ремонтные услуги в Самарканде: бетон, электрика, сантехника. Тел.: +998 99 771 91 39.',
+      pageTitle: 'Алмазное бурение бетона в Самарканде | Вохидбек',
+      metaDescription: 'Алмазное бурение бетона, резка стен, заливка бетона, стяжка и штукатурка в Самарканде. Позвоните или напишите в Telegram.',
+      ogTitle: 'Алмазное бурение бетона Самарканд | Вохидбек',
+      ogDescription: 'Алмазное бурение бетона, резка стен, заливка бетона, стяжка и штукатурка в Самарканде. Позвоните или напишите в Telegram.',
+      twitterDescription: 'Алмазное бурение бетона, резка стен, заливка бетона, стяжка и штукатурка в Самарканде. Позвоните или напишите в Telegram.',
       ogLocale: 'ru_RU',
-      heroLabel: 'Строительство и ремонт по Самарканду',
-      heroTitle: 'Строительство и ремонт — качественно и надёжно',
-      heroLead: '<strong>По городу и области Самарканд</strong> выполняем бетонные работы, кладку, штукатурку, стяжку, электромонтаж, сантехнические работы и ремонт. Обсудите задачу с <strong>Вохидбеком</strong> — выполним аккуратно и добросовестно.',
+      heroLabel: 'Алмазное бурение бетона по Самарканду',
+      heroTitle: 'Алмазное бурение бетона и строительные работы',
+      heroLead: 'По Самарканду. Точные отверстия в бетоне и железобетоне, резка стен, заливка бетона, стяжка и штукатурка. Чистая и точная работа.',
       brandSub: 'Строительство и ремонт',
       heroCallLabel: 'Позвонить',
       heroTelegramLabel: 'Написать в Telegram',
@@ -187,8 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
       serviceGalleryTitle: 'Реальные работы и процесс выполнения',
       serviceGalleryDescription: 'Предоставленные фотографии распределены по соответствующим видам услуг.',
       galleryLink: 'Открыть галерею',
-      callToOrder: 'Позвонить',
-      telegramToOrder: 'Telegram',
       phaseStart: 'Начало работ',
       phaseProcess: 'В процессе',
       phaseResult: 'Готовый результат',
@@ -292,10 +288,10 @@ document.addEventListener('DOMContentLoaded', () => {
         uz: 'Samarqandda beton teshish — beton yadro olingan olmosli burg‘ulash teshigi',
         ru: 'Алмазное бурение бетона в Самарканде — готовое отверстие с извлечённым керном'
       },
-      title: { uz: 'Olmosli beton teshish', ru: 'Алмазное бурение бетона' },
+      title: { uz: 'Almazni (olmosli) beton teshish', ru: 'Алмазное бурение бетона' },
       description: {
-        uz: 'Beton va temir-betonda quvur, kabel, ventilyatsiya va boshqa kommunikatsiyalar uchun aniq teshiklar.',
-        ru: 'Точные отверстия в бетоне и железобетоне для труб, кабелей, вентиляции и других коммуникаций.'
+        uz: 'Quvur, kabel, ventilyatsiya uchun. Diametr va beton qalinligiga qarab narx kelishiladi, aniq narx uchun qo‘ng‘iroq qiling.',
+        ru: 'Для труб, кабелей и вентиляции. Цена зависит от диаметра и толщины бетона; точную стоимость уточняйте по телефону.'
       },
       photos: [
         { src: 'assets/ish-devor.jpg', stage: 'process', alt: { uz: 'Beton devorni olmosli uskuna bilan burg‘ulash jarayoni', ru: 'Алмазное бурение бетонной стены' } },
@@ -311,8 +307,8 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       title: { uz: 'Devor kesish', ru: 'Резка стен' },
       description: {
-        uz: 'Beton va g‘isht devorlarda eshik, texnik o‘tish va loyiha bo‘yicha kesish ishlari.',
-        ru: 'Резка бетонных и кирпичных стен для дверей, технических проёмов и перепланировки.'
+        uz: 'Beton va g‘isht devorlarda eshik hamda texnik o‘tish joylarini kesish.',
+        ru: 'Резка бетонных и кирпичных стен под двери и технические проёмы.'
       },
       photos: [
         { src: 'assets/ish-devor.jpg', stage: 'process', alt: { uz: 'Samarqandda beton devorda olmosli burg‘ulash jarayoni', ru: 'Алмазное бурение бетонной стены в Самарканде' } }
@@ -327,8 +323,8 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       title: { uz: 'Beton quyish', ru: 'Заливка бетона' },
       description: {
-        uz: 'Loyiha va maydon sharoitiga muvofiq beton qorishmasini tayyorlash, quyish va tekislash.',
-        ru: 'Подготовка, заливка и выравнивание бетонной смеси с учётом объекта и проекта.'
+        uz: 'Beton qorishmasini tayyorlash, quyish va tekislash.',
+        ru: 'Подготовка, заливка и выравнивание бетона.'
       },
       photos: [
         { src: 'assets/concrete-mix-guide.webp', stage: 'start', alt: { uz: 'Samarqandda beton quyish uchun qum, shag‘al, sement va suv tayyorlash', ru: 'Подготовка песка, щебня, цемента и воды для заливки бетона в Самарканде' } },
@@ -345,8 +341,8 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       title: { uz: 'Shuvoq qilish', ru: 'Штукатурные работы' },
       description: {
-        uz: 'Devor va yuzalarni keyingi pardozlash uchun tekislash va shuvoq qilish.',
-        ru: 'Выравнивание и штукатурка стен под последующую отделку.'
+        uz: 'Devorlarni tekislash va sifatli shuvoq qilish.',
+        ru: 'Выравнивание стен и штукатурка под отделку.'
       },
       photos: [
         { src: 'assets/wall-plastering.webp', stage: 'process', alt: { uz: 'Samarqandda qurilish ustasi blok devorga suvoq surmoqda', ru: 'Мастер наносит штукатурку на блочную стену в Самарканде' } }
@@ -361,8 +357,8 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       title: { uz: 'Styajka qilish', ru: 'Устройство стяжки' },
       description: {
-        uz: 'Pol asosini tayyorlash va tekis, mustahkam sement styajka yotqizish.',
-        ru: 'Подготовка основания и устройство ровной прочной цементной стяжки пола.'
+        uz: 'Pol asosini tayyorlab, tekis sement styajka yotqizish.',
+        ru: 'Подготовка основания и устройство ровной цементной стяжки.'
       },
       photos: [
         { src: 'assets/concrete-mix-preparation.webp', stage: 'process', alt: { uz: 'Samarqandda pol styajkasi uchun sement qorishmasini tayyorlash', ru: 'Приготовление цементной смеси для стяжки пола в Самарканде' } },
@@ -378,8 +374,8 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       title: { uz: 'Blok terish', ru: 'Кладка блоков' },
       description: {
-        uz: 'Loyiha o‘lchamlariga rioya qilgan holda devor va to‘siqlarni blokdan terish.',
-        ru: 'Кладка стен и перегородок из блоков с соблюдением размеров проекта.'
+        uz: 'Bloklardan devor va to‘siqlarni o‘lchamiga mos terish.',
+        ru: 'Кладка стен и перегородок из блоков по размерам проекта.'
       },
       photos: [
         { src: 'assets/concrete-block-laying.webp', stage: 'process', alt: { uz: 'Samarqandda qurilish ustasi beton bloklarni terish jarayonida', ru: 'Каменщик укладывает бетонные блоки в Самарканде' } },
@@ -395,8 +391,8 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       title: { uz: 'G‘isht terish', ru: 'Кирпичная кладка' },
       description: {
-        uz: 'Ichki va tashqi devorlar uchun g‘isht terish va choklarni tartibli bajarish.',
-        ru: 'Кирпичная кладка внутренних и наружных стен с аккуратной расшивкой швов.'
+        uz: 'G‘ishtdan devor va to‘siqlarni puxta terish.',
+        ru: 'Кладка кирпичных стен и перегородок.'
       },
       photos: [
         { src: 'assets/concrete-block-laying.webp', stage: 'process', alt: { uz: 'Samarqandda devor terish jarayoni', ru: 'Процесс кладки стены в Самарканде' } }
@@ -411,8 +407,8 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       title: { uz: 'Elektrik ishlari', ru: 'Электромонтажные работы' },
       description: {
-        uz: 'Uy va obyektlarda elektr simlari, rozetkalar, yoritish va boshqa elektrik ishlari.',
-        ru: 'Электропроводка, розетки, освещение и другие электромонтажные работы в доме и на объекте.'
+        uz: 'Elektr simlarini tortish va rozetkalarni o‘rnatish.',
+        ru: 'Прокладка электропроводки и установка розеток.'
       },
       photos: [
         { src: 'assets/wall-drilling.jpg', stage: 'process', alt: { uz: 'Samarqandda elektr kabeli o‘tadigan yo‘l uchun beton devorni olmosli burg‘ulash', ru: 'Алмазное бурение бетонной стены под проход электрокабеля в Самарканде' } }
@@ -427,8 +423,8 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       title: { uz: 'Santexnik ishlari', ru: 'Сантехнические работы' },
       description: {
-        uz: 'Suv ta’minoti, oqova, quvur va santexnika jihozlarini o‘rnatish hamda ta’mirlash.',
-        ru: 'Монтаж и ремонт водопровода, канализации, труб и сантехнического оборудования.'
+        uz: 'Suv va kanalizatsiya quvurlari hamda jihozlarini o‘rnatish.',
+        ru: 'Монтаж водопроводных и канализационных труб и оборудования.'
       },
       photos: [
         { src: 'assets/foundation-drilling.jpg', stage: 'process', alt: { uz: 'Samarqandda quvur kommunikatsiyasi uchun beton poydevorda olmosli burg‘ulash', ru: 'Алмазное бурение бетонного основания под трубные коммуникации в Самарканде' } },
@@ -444,8 +440,8 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       title: { uz: 'Universal qurilish va ta’mirlash', ru: 'Комплексное строительство и ремонт' },
       description: {
-        uz: 'Turli qurilish va ta’mirlash ishlarini kelishilgan reja hamda ish hajmi asosida bajarish.',
-        ru: 'Комплексные строительные и ремонтные работы по согласованному плану и объёму.'
+        uz: 'Turli qurilish, ta’mirlash va pardozlash ishlari.',
+        ru: 'Строительные, ремонтные и отделочные работы.'
       },
       photos: [
         { src: 'assets/concrete-block-laying.webp', stage: 'process', alt: { uz: 'Samarqandda qurilish va ta’mirlash vaqtida blok devor terish', ru: 'Кладка блочной стены при строительстве и ремонте в Самарканде' } },
@@ -463,16 +459,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const copy = translations[language];
     serviceList.innerHTML = serviceCatalog.map((service) => {
       const image = `<img src="${service.image}" alt="${service.imageAlt[language]}" width="1200" height="900" loading="lazy">`;
-      const message = encodeURIComponent(`${service.title[language]} bo‘yicha buyurtma bermoqchiman.`);
       return `<article class="service-card reveal">
         <div class="service-media">${image}</div>
         <div class="service-body">
           <h3>${service.title[language]}</h3>
           <p>${service.description[language]}</p>
-          <div class="service-actions">
-            <a href="tel:+998997719139" class="btn btn-gold btn-sm">${copy.callToOrder}</a>
-            <a href="https://t.me/Vohidbekmamadaliyev?text=${message}" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm">${copy.telegramToOrder}</a>
-          </div>
           <a href="#gallery-${service.id}" class="service-link">${copy.galleryLink} →</a>
         </div>
       </article>`;
