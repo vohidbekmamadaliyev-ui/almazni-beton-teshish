@@ -13,6 +13,18 @@ document.addEventListener('DOMContentLoaded', () => {
       brandSub: 'Qurilish va ta’mirlash',
       heroCallLabel: 'Qo‘ng‘iroq qilish',
       heroTelegramLabel: 'Telegramga yozish',
+      paymentButton: "💳 To'lov qilish",
+      paymentTitle: "To'lov qilish",
+      paymentDescription: "Summani kiriting, karta raqamini nusxalab Click ilovasidan o'tkazing",
+      paymentAmountLabel: 'To‘lov summasi',
+      paymentAmountPlaceholder: "Summa, so'm",
+      paymentCardLabel: 'Karta raqami',
+      paymentCopyCard: '📋 Karta raqamini nusxalash',
+      paymentCopied: '✅ Nusxalandi',
+      paymentAmountSummary: "Summa: {amount} so'm",
+      paymentCopyAmountLabel: 'Summani nusxalash',
+      paymentOpenClick: 'Click ilovasini ochish',
+      paymentCloseLabel: 'Yopish',
       instagramLabel: 'Instagram',
       footerCopyright: 'Vohidbek — qurilish va ta’mirlash xizmatlari (Samarqand bo‘ylab)',
       highlightOneTitle: 'Aniq kelishuv',
@@ -153,6 +165,18 @@ document.addEventListener('DOMContentLoaded', () => {
       brandSub: 'Строительство и ремонт',
       heroCallLabel: 'Позвонить',
       heroTelegramLabel: 'Написать в Telegram',
+      paymentButton: '💳 Оплата',
+      paymentTitle: 'Оплата',
+      paymentDescription: 'Введите сумму, скопируйте номер карты и переведите через Click',
+      paymentAmountLabel: 'Сумма платежа',
+      paymentAmountPlaceholder: 'Сумма, сум',
+      paymentCardLabel: 'Номер карты',
+      paymentCopyCard: '📋 Скопировать номер карты',
+      paymentCopied: '✅ Скопировано',
+      paymentAmountSummary: 'Сумма: {amount} сум',
+      paymentCopyAmountLabel: 'Скопировать сумму',
+      paymentOpenClick: 'Открыть приложение Click',
+      paymentCloseLabel: 'Закрыть',
       instagramLabel: 'Instagram',
       footerCopyright: 'Вохидбек — строительные и ремонтные услуги (Самарканд)',
       highlightOneTitle: 'Чёткая договорённость',
@@ -499,6 +523,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const languageToggle = document.getElementById('language-toggle');
   const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
   let currentLanguage = requestedLanguage === 'ru' || (!requestedLanguage && localStorage.getItem('site-language') === 'ru') ? 'ru' : 'uz';
+  const paymentModal = document.getElementById('paymentModal');
+  const paymentBtn = document.getElementById('paymentBtn');
+  const closePaymentBtn = document.getElementById('closePaymentBtn');
+  const paymentAmount = document.getElementById('paymentAmount');
+  const copyCardBtn = document.getElementById('copyCardBtn');
+  const copyAmountBtn = document.getElementById('copyAmountBtn');
+  const openClickBtn = document.getElementById('openClickBtn');
+  let paymentCopyTimer;
+  let cardCopied = false;
+  let previousBodyOverflow = '';
+  const formatAmount = (digits) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
   const setLanguage = (language) => {
     currentLanguage = language;
@@ -520,6 +555,18 @@ document.addEventListener('DOMContentLoaded', () => {
         element.setAttribute('aria-label', translations[language][key]);
       }
     });
+    if (cardCopied && copyCardBtn) {
+      copyCardBtn.textContent = translations[language].paymentCopied;
+    }
+    const paymentAmountSummary = document.getElementById('paymentAmountSummary');
+    const paymentAmountText = document.getElementById('paymentAmountText');
+    const amountDigits = paymentAmount?.value.replace(/\D/g, '') || '';
+    if (paymentAmountSummary && paymentAmountText) {
+      paymentAmountSummary.hidden = amountDigits.length === 0;
+      paymentAmountText.textContent = amountDigits.length
+        ? translations[language].paymentAmountSummary.replace('{amount}', formatAmount(amountDigits))
+        : '';
+    }
     const legacyServiceGroup = document.querySelector('#field-service optgroup');
     if (legacyServiceGroup) {
       legacyServiceGroup.label = translations[language].legacyServiceGroup;
@@ -552,6 +599,117 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   setLanguage(currentLanguage);
+
+  const copyText = async (text) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Fall back to the legacy copy method when clipboard access is unavailable.
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    } finally {
+      textarea.remove();
+    }
+    return copied;
+  };
+
+  const openPaymentModal = () => {
+    if (!paymentModal) return;
+    previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    paymentModal.hidden = false;
+    paymentAmount?.focus();
+  };
+
+  const closePaymentModal = () => {
+    if (!paymentModal || paymentModal.hidden) return;
+    paymentModal.hidden = true;
+    document.body.style.overflow = previousBodyOverflow;
+    paymentBtn?.focus();
+  };
+
+  if (paymentBtn && paymentModal) {
+    paymentBtn.addEventListener('click', openPaymentModal);
+    closePaymentBtn?.addEventListener('click', closePaymentModal);
+    paymentModal.addEventListener('click', (event) => {
+      if (event.target === paymentModal || event.target.classList.contains('payment-backdrop')) {
+        closePaymentModal();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !paymentModal.hidden) closePaymentModal();
+    });
+  }
+
+  if (paymentAmount) {
+    paymentAmount.addEventListener('input', () => {
+      const selectionStart = paymentAmount.selectionStart ?? paymentAmount.value.length;
+      const digitsBeforeCursor = paymentAmount.value.slice(0, selectionStart).replace(/\D/g, '').length;
+      const digits = paymentAmount.value.replace(/\D/g, '');
+      const formatted = formatAmount(digits);
+      paymentAmount.value = formatted;
+      let cursor = 0;
+      let countedDigits = 0;
+      while (cursor < formatted.length && countedDigits < digitsBeforeCursor) {
+        if (/\d/.test(formatted[cursor])) countedDigits += 1;
+        cursor += 1;
+      }
+      paymentAmount.setSelectionRange(cursor, cursor);
+
+      const summary = document.getElementById('paymentAmountSummary');
+      const summaryText = document.getElementById('paymentAmountText');
+      if (summary && summaryText) {
+        summary.hidden = digits.length === 0;
+        summaryText.textContent = digits.length
+          ? translations[currentLanguage].paymentAmountSummary.replace('{amount}', formatAmount(digits))
+          : '';
+      }
+    });
+  }
+
+  if (copyCardBtn) {
+    copyCardBtn.addEventListener('click', async () => {
+      const copied = await copyText('4466136952828508');
+      if (!copied) return;
+      cardCopied = true;
+      copyCardBtn.textContent = translations[currentLanguage].paymentCopied;
+      window.clearTimeout(paymentCopyTimer);
+      paymentCopyTimer = window.setTimeout(() => {
+        cardCopied = false;
+        copyCardBtn.textContent = translations[currentLanguage].paymentCopyCard;
+      }, 2000);
+    });
+  }
+
+  if (copyAmountBtn && paymentAmount) {
+    copyAmountBtn.addEventListener('click', async () => {
+      await copyText(paymentAmount.value.replace(/\D/g, ''));
+    });
+  }
+
+  if (openClickBtn) {
+    openClickBtn.addEventListener('click', () => {
+      window.location = 'clickuz://';
+      window.setTimeout(() => {
+        if (!document.hidden) window.open('https://click.uz', '_blank', 'noopener,noreferrer');
+      }, 1500);
+    });
+  }
 
   // Sticky header shadow on scroll
   const header = document.getElementById('site-header');

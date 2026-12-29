@@ -233,6 +233,7 @@
               </svg>
               <span data-i18n="instagramLabel">Instagram</span>
             </a>
+            <button type="button" class="btn btn-payment" id="paymentBtn" data-i18n="paymentButton">💳 To‘lov qilish</button>
           </div>
 
         </div>
@@ -598,6 +599,27 @@
       </div>
     </div>
   </footer>
+
+  <div class="payment-modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle" hidden>
+    <div class="payment-backdrop"></div>
+    <div class="payment-dialog">
+      <button type="button" class="payment-close" id="closePaymentBtn" data-i18n-aria-label="paymentCloseLabel" aria-label="Yopish">×</button>
+      <h2 id="paymentTitle" data-i18n="paymentTitle">To'lov qilish</h2>
+      <p class="payment-description" data-i18n="paymentDescription">Summani kiriting, karta raqamini nusxalab Click ilovasidan o'tkazing</p>
+      <label class="payment-amount-label" for="paymentAmount" data-i18n="paymentAmountLabel">To‘lov summasi</label>
+      <input id="paymentAmount" type="tel" inputmode="numeric" autocomplete="off" data-i18n="paymentAmountPlaceholder" placeholder="Summa, so'm">
+      <div class="payment-card">
+        <span class="payment-card-label" data-i18n="paymentCardLabel">Karta raqami</span>
+        <strong class="payment-card-number">4466 1369 5282 8508</strong>
+        <button type="button" class="btn btn-payment-copy" id="copyCardBtn" data-i18n="paymentCopyCard">📋 Karta raqamini nusxalash</button>
+        <div class="payment-amount-summary" id="paymentAmountSummary" hidden>
+          <span id="paymentAmountText"></span>
+          <button type="button" class="payment-copy-amount" id="copyAmountBtn" data-i18n-aria-label="paymentCopyAmountLabel" aria-label="Summani nusxalash">📋</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-payment-open" id="openClickBtn" data-i18n="paymentOpenClick">Click ilovasini ochish</button>
+    </div>
+  </div>
 
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Rasmni kattalashtirib ko‘rish" hidden>
